@@ -102,7 +102,7 @@ select{width:100%;padding:.65rem;border:2px solid #d0c8f0;border-radius:8px;colo
 </style>
 <script src="student-roster.js" defer></script>
 <link rel="stylesheet" href="b11-theme.css?v=20261103-vivid">
-<style>.finish-bar[hidden]{display:none!important}.finish-bar{position:sticky;top:8px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff6e6;border:2px solid #e49b29;border-radius:13px;padding:10px 12px;margin:12px 0;box-shadow:0 4px 15px #d68f3030}.finish-bar strong{display:block;color:#803d10;font-size:.95rem}.finish-bar small{display:block;color:#795c37;font-size:.76rem;margin-top:4px}.finish-top{background:#a93b4b;color:#fff;border:2px solid #e4a22e;border-radius:10px;padding:11px 15px;font:inherit;font-weight:900;cursor:pointer;white-space:nowrap;box-shadow:0 0 0 3px #fff3d2}.finish-top:hover{background:#862d3a}.finish-top:focus-visible{outline:3px solid #274c9b;outline-offset:3px}@media(max-width:500px){.finish-bar{padding:8px}.finish-top{font-size:.8rem;padding:9px}.finish-bar strong{font-size:.82rem}.finish-bar small{font-size:.7rem}}</style></head>
+<style>.section-nav,.free-nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.section-nav button,.free-nav button{flex:1;min-width:110px;display:block!important;margin:0}.section-nav .nbk,.free-nav .nbk{padding:10px;border:1px solid #cbd8f7;border-radius:9px;background:#fff;color:#3454a0;font-weight:700;cursor:pointer}.section-nav .nbk[aria-current=true]{background:#e8edff;border-color:#4969d0;color:#294996}.free-nav button:disabled{opacity:.45;cursor:default}.free-nav .btn-next-sec{display:block!important}</style></head>
 <body>
 <div class="card">
   <div style="text-align:center"><div class="pill">6. HAFTA ÖDEVİ | B1.1 (21-22. DERS) · 2. KISIM</div></div>
@@ -124,7 +124,7 @@ select{width:100%;padding:.65rem;border:2px solid #d0c8f0;border-radius:8px;colo
     <button class="btn-start" onclick="startQuiz()">&#9654; Ba&#351;la</button>
   </div>
 
-  <div id="finishBar" class="finish-bar" hidden><div><strong>Ödevini bitir</strong><small id="finishProgress">0 / 50 soru cevaplandı</small></div><button class="finish-top" type="button" onclick="confirmFinish()">🏁 ÖDEVİ BİTİR</button></div><div id="sDrag" class="screen">
+  <div id="sDrag" class="screen">
   <header class="theme-lesson"><span aria-hidden="true">📘</span><div><h2>Subjuntivo</h2><p>B1.1 · 21–22. Ders · 2. Kısım</p></div></header></div>
 
   <div id="sMC" class="screen">
@@ -134,11 +134,11 @@ select{width:100%;padding:.65rem;border:2px solid #d0c8f0;border-radius:8px;colo
     <div class="q-meta">
       <span id="qMeta">Soru 21 / 50</span>
       <span><span class="cnt cok" id="cOk">&#10003; 0</span>&nbsp;<span class="cnt cerr" id="cErr">&#10007; 0</span></span>
-    </div></div>
-    <div id="mcCard"></div>
+    </div><button class="btn-finish theme-finish" type="button" onclick="confirmFinish()">🏁 Bitir</button></div>
+    <div class="section-nav" id="mcSectionNav" aria-label="Bölümler"></div><div id="mcCard"></div>
     <div class="nav">
       <button class="nbk" id="btnBk" onclick="mcBack()" disabled>&#8592; Geri</button>
-      <button class="nnx" id="btnNx" onclick="mcNext()" disabled>&#8594; &#304;leri</button>
+      <button class="nbk btn-skip" id="btnSkip" type="button" onclick="mcNext()">Atla →</button><button class="nnx" id="btnNx" onclick="mcNext()" disabled>&#8594; &#304;leri</button>
     </div>
   </div>
 
@@ -209,7 +209,7 @@ function shuffle(a){var r=a.slice();for(var i=r.length-1;i>0;i--){var j=Math.flo
 function showScreen(id){
   ['sIntro','sDrag','sMC','sResult'].forEach(function(x){document.getElementById(x).style.display='none';});
   document.getElementById(id).style.display='block';
-  document.getElementById('finishBar').hidden=!(id==='sDrag'||id==='sMC');updateProgress();
+  updateProgress();
 }
 
 function startQuiz(){
@@ -222,52 +222,28 @@ function startQuiz(){
   renderSection(0);
 }
 
+function sectionNav(active){var h='';for(var i=0;i<SECS.length;i++)h+='<button class="nbk" type="button" aria-current="'+(active===i)+'" onclick="jumpSection('+i+')">'+(i+1)+'. Bölüm · '+(i*10+1)+'–'+((i+1)*10)+'</button>';h+='<button class="nbk" type="button" aria-current="'+(active===SECS.length)+'" onclick="goMC()">3. Bölüm · 21–50</button>';return h;}
+function jumpSection(si){if(si<0||si>=SECS.length)return;curSec=si;showScreen('sDrag');renderSection(si);}
 function renderSection(si){
-  var sec=SECS[si];
-  var sw=shuffle(sec.words);
-  var html='<div style="border:1.5px solid #e0d8f8;border-radius:12px;padding:1.3rem;background:#faf8ff">';
-  html+='<div class="sec-header">&#128315; '+esc(sec.title)+'</div>';
-
-  // Questions with inline drop zone replacing __________
-  sec.qs.forEach(function(q){
-    html+='<div class="dq-row">';
-    html+='<span class="dq-num">'+q.n+'.</span>';
-    var parts=q.q.split('__________');
-    if(parts.length>=2){
-      html+='<span class="dq-text">'+esc(parts[0])+'<span class="dz" id="dz'+q.n+'" data-n="'+q.n+'" data-si="'+si+'"><span class="dz-placeholder">buraya s\u00fcr\u00fckle</span></span>'+esc(parts[1])+'</span>';
-    } else {
-      html+='<span class="dq-text">'+esc(q.q)+'</span>';
-      html+='<span class="dz" id="dz'+q.n+'" data-n="'+q.n+'" data-si="'+si+'"><span class="dz-placeholder">buraya s\u00fcr\u00fckle</span></span>';
-    }
-    html+='</div>';
-    html+='<div class="exp-row" id="ex'+q.n+'"></div>';
-  });
-
-  html+='<div class="bank-label">KEL\u0130ME HAVUZU</div>';
-  html+='<div class="bank" id="bank'+si+'">';
-  sw.forEach(function(w,wi){
-    html+='<div class="dw" id="dw'+si+'_'+wi+'" data-w="'+esc(w)+'" data-si="'+si+'" draggable="true">'+esc(w)+'</div>';
-  });
-  html+='</div>';
-  html+='<button class="btn-chk" id="chk'+si+'" onclick="chkSec('+si+')" disabled>&#10003; B\u00f6l\u00fcm\u00fc Kontrol Et</button>';
-  html+='<div class="sec-score" id="ss'+si+'"></div>';
-  if(si<SECS.length-1){
-    html+='<button class="btn-next-sec" id="nxs'+si+'" onclick="nextSec()">Sonraki B\u00f6l\u00fcm &rarr;</button>';
-  } else {
-    html+=MC.length?'<button class="btn-next-sec" id="nxs'+si+'" onclick="goMC()">Çoktan seçmeli sorular &rarr;</button>':'<button class="btn-next-sec" id="nxs'+si+'" onclick="confirmFinish()">🏁 Ödevi bitir</button>';
-  }
-  html+='</div>';
-
-  document.getElementById('sDrag').innerHTML=html;
-  window.scrollTo(0,0);
-  setupDragEvents(si);
-}
-
+curSec=si;var sec=SECS[si],sw=shuffle(sec.words);
+var html='<header class="theme-lesson"><span aria-hidden="true">📘</span><div><h2>Subjuntivo</h2><p>B1.1 · 21–22. Ders · 2. Kısım</p></div></header>';
+html+='<div class="theme-status"><div class="prog-bar"><div class="prog-fill" id="dragProgress"></div></div><div class="q-meta"><span id="dragMeta"></span><span><span class="cnt cok" id="dragOk"></span> <span class="cnt cerr" id="dragErr"></span></span></div><button class="btn-finish theme-finish" type="button" onclick="confirmFinish()">🏁 Bitir</button></div>';
+html+='<div class="section-nav" aria-label="Bölümler">'+sectionNav(si)+'</div><div style="border:1.5px solid #e0d8f8;border-radius:12px;padding:1.3rem;background:#faf8ff"><div class="sec-header">🔷 '+esc(sec.title)+'</div>';
+sec.qs.forEach(function(q){var given=DA[q.n],filled=given!==undefined,checked=!!SC[si],correct=filled&&nrm(given)===nrm(q.a);
+var zone='<span class="dz'+(checked?(correct?' ok':' err'):filled?' filled':'')+'" id="dz'+q.n+'" data-n="'+q.n+'" data-si="'+si+'">'+(filled?esc(given):'<span class="dz-placeholder">buraya sürükle</span>')+'</span>';
+var parts=q.q.split('__________');html+='<div class="dq-row"><span class="dq-num">'+q.n+'.</span><span class="dq-text">'+esc(parts[0])+(parts.length>=2?zone+esc(parts.slice(1).join('__________')):' '+zone)+'</span></div>';
+html+='<div class="exp-row'+(checked?' show':'')+'" id="ex'+q.n+'">'+(checked?'<span class="exp-ok">✓ Doğru cevap: '+esc(q.a)+'</span>'+esc(q.exp):'')+'</div>';});
+var used={};sec.qs.forEach(function(q){if(DA[q.n]!==undefined)used[DA[q.n]]=(used[DA[q.n]]||0)+1;});
+html+='<div class="bank-label">KELİME HAVUZU</div><div class="bank" id="bank'+si+'">';
+sw.forEach(function(w,wi){var consumed=(used[w]||0)>0;if(consumed)used[w]--;html+='<div class="dw'+(consumed?' used':'')+'" id="dw'+si+'_'+wi+'" data-w="'+esc(w).replace(/"/g,'&quot;')+'" data-si="'+si+'" draggable="'+(!SC[si])+'">'+esc(w)+'</div>';});
+html+='</div><button class="btn-chk" id="chk'+si+'" onclick="chkSec('+si+')" disabled>✓ Bölümü Kontrol Et</button><div class="sec-score" id="ss'+si+'"'+(SC[si]?' style="display:block"':'')+'>'+(SC[si]?sec.qs.length+' sorudan '+sec.qs.filter(q=>DS[q.n]===1).length+' doğru':'')+'</div>';
+html+='<div class="free-nav"><button class="nbk" type="button" onclick="jumpSection('+(si-1)+')" '+(si===0?'disabled':'')+'>← Önceki Bölüm</button><button class="btn-next-sec" type="button" id="nxs'+si+'" onclick="'+(si<SECS.length-1?'nextSec()':'goMC()')+'">'+(si<SECS.length-1?'Bir Sonraki Bölüme Geç →':'Bir Sonraki Bölüme Geç · Çoktan Seçmeli →')+'</button></div><p style="font-size:.78rem;color:#68778d;margin-top:8px">Bölümü tamamlamadan geçebilirsin. Cevapların korunur; daha sonra geri dönebilirsin.</p></div>';
+document.getElementById('sDrag').innerHTML=html;setupDragEvents(si);updateProgress();window.scrollTo(0,0);}
 function setupDragEvents(si){
   // Word drag events
   document.querySelectorAll('.dw').forEach(function(el){
     el.addEventListener('dragstart',function(e){
-      if(el.classList.contains('used'))return;
+      if(el.classList.contains('used')||SC[si]){e.preventDefault();return;}
       curDrag=el;el.classList.add('dragging');
       e.dataTransfer.setData('text','x');
     });
@@ -364,13 +340,10 @@ function chkSec(si){
   if(nxBtn)nxBtn.style.display='block';
 }
 
-function nextSec(){
-  curSec++;
-  if(curSec<SECS.length){renderSection(curSec);}
-}
+function nextSec(){if(curSec<SECS.length-1)jumpSection(curSec+1);else goMC();}
 
 function goMC(){
-  showScreen('sMC');
+  showScreen('sMC');document.getElementById('mcSectionNav').innerHTML=sectionNav(SECS.length);
   renderMC();
 }
 
@@ -378,7 +351,7 @@ function goMC(){
 function attachTouch(el,si){
   var clone=null,lastZone=null;
   el.addEventListener('touchstart',function(e){
-    if(el.classList.contains('used')||el.draggable===false)return;
+    if(el.classList.contains('used')||el.draggable===false||SC[si])return;
     e.preventDefault();
     curDrag=el;
     clone=el.cloneNode(true);
@@ -420,12 +393,11 @@ function renderMC(){
   h+='</div>';
   if(done){h+='<div class="exp-mc show"><span class="ea">&#10003; Do\u011fru cevap: '+esc(q.o[q.a])+'</span>'+esc(q.exp)+'</div>';}
   document.getElementById('mcCard').innerHTML=h;
-  document.getElementById('btnBk').disabled=(i===0);
+  document.getElementById('btnBk').disabled=false;document.getElementById('btnSkip').disabled=(i===MC.length-1);
   document.getElementById('btnNx').disabled=(!done||i===MC.length-1);
   document.getElementById('qMeta').textContent='Soru '+(DRAG_COUNT+1+i)+' / '+TOTAL;
   document.getElementById('pFill').style.width=((DRAG_COUNT+i+1)/TOTAL*100)+'%';
-  document.getElementById('cOk').textContent='&#10003; '+(dragTotalOk+mcOk);
-  document.getElementById('cErr').textContent='&#10007; '+(dragTotalErr+mcErr);
+  updateProgress();
   window.scrollTo(0,0);
 }
 function pickMC(j){
@@ -435,10 +407,10 @@ function pickMC(j){
   updateProgress();renderMC();
 }
 function mcNext(){if(mcCur<MC.length-1){mcCur++;renderMC();}}
-function mcBack(){if(mcCur>0){mcCur--;renderMC();}}
+function mcBack(){if(mcCur>0){mcCur--;renderMC();}else jumpSection(SECS.length-1);}
 
 function getTotals(){var ok=0,err=0,answered=0;SECS.forEach(function(sec){sec.qs.forEach(function(q){if(DA[q.n]===undefined)return;answered++;if(nrm(DA[q.n])===nrm(q.a))ok++;else err++;});});for(var i=0;i<MC.length;i++){if(mcAns[i]===undefined)continue;answered++;if(mcAns[i]===MC[i].a)ok++;else err++;}return {ok:ok,err:err,answered:answered,blank:TOTAL-answered,pct:ok*2};}
-function updateProgress(){var p=document.getElementById('finishProgress');if(p)p.textContent=getTotals().answered+' / '+TOTAL+' soru cevaplandı';}
+function updateProgress(){var t=getTotals();var set=(id,v)=>{var e=document.getElementById(id);if(e)e.textContent=v;};var p=document.getElementById('dragProgress');if(p)p.style.width=(t.answered/TOTAL*100)+'%';set('dragMeta',t.answered+' / '+TOTAL+' cevaplandı');set('dragOk','✓ '+t.ok);set('dragErr','✗ '+t.err);set('cOk','✓ '+t.ok);set('cErr','✗ '+t.err);}
 function confirmFinish(){var t=getTotals();var msg=TOTAL+' sorudan '+t.answered+' tanesini cevapladınız.';if(t.blank)msg+='\n\n'+t.blank+' soru cevapsız kalacak (0 puan).';msg+='\n\nÖdevi bitirmek istediğinize emin misiniz?';document.getElementById('cmsg').textContent=msg;document.getElementById('overlay').classList.add('show');}
 function closeOv(){document.getElementById('overlay').classList.remove('show');}
 function doFinish(){closeOv();showResult();}
