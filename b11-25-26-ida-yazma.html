@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#526cc6">
+<title>B1.1 (25+26) · Yazma Ödevi | Una carta a mi futuro yo</title>
+<link rel="stylesheet" href="b11-theme.css">
+<script src="student-roster.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js" defer></script>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 0 0,#e2eaff,transparent 48%),#f7f9fe;color:#2e3449;font:16px/1.65 'Nunito Sans',system-ui,sans-serif}
+h1,h2,h3,button{font-family:Nunito,system-ui,sans-serif}h1,h2,h3{line-height:1.25;margin:0 0 12px}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:24px}p{margin:0 0 12px}
+.writing-shell{width:min(780px,calc(100% - 28px));margin:30px auto}
+.panel{padding:clamp(18px,4vw,30px);background:#fff;border:1px solid #dce4f4;border-radius:20px;margin-bottom:18px;box-shadow:0 6px 24px #526cc610}
+.cover{border-top:5px solid #526cc6}.cover p:last-child,.hint{color:#596580}
+.eyebrow{font-weight:900;color:#405ead;font-size:12px;letter-spacing:.09em}
+label{font-weight:800}select,textarea{display:block;width:100%;border:1px solid #bdcae8;border-radius:12px;color:inherit;background:#fff;font:inherit;padding:10px 13px;margin:7px 0 14px}
+textarea{min-height:280px;resize:vertical;line-height:1.75}
+button{border:0;border-radius:12px;padding:11px 17px;background:linear-gradient(135deg,#3159c1,#4568d0);color:white;font-size:15px;font-weight:850;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.secondary{background:#eef3ff;color:#3159a8}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #5979d0;outline-offset:3px}
+.note{background:#eef3ff;border:1px solid #d8e4fc;border-radius:14px;padding:14px 16px;margin:14px 0}
+.note ul{margin:0;padding-left:20px}.note li+li{margin-top:6px}
+.counter{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#596580;margin:-7px 0 14px}
+.counter strong{color:#3159a8}.rubric{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:18px}
+.rubric th,.rubric td{padding:8px 11px;border-bottom:1px solid #dfe7f7;text-align:left}
+.rubric th{background:#edf2ff;color:#2f4f9f}.rubric td:last-child,.rubric th:last-child{text-align:right}
+.rubric tfoot td{font-weight:900;color:#3159a8}
+.copy-confirm{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;background:#eef3ff;border-radius:12px;margin:14px 0}
+.copy-confirm input{margin:5px 0 0;accent-color:#3159c1;width:17px;height:17px;flex:none}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.status{color:#4d5d7c;margin:12px 0 0}
+.status.error{color:#a52b42}.success{color:#285a43}
+
+#intro.writing-cover{max-width:640px;margin:0 auto 28px;padding:clamp(18px,4vw,34px);border-color:var(--theme-border);border-top-color:var(--theme-primary);border-radius:20px}
+#intro.writing-cover::before{margin:2px auto clamp(20px,4vw,30px);transform:translateX(-20px)}
+#intro:not([hidden]) + .cover{display:none}
+.week-reminder{
+  margin:0 0 clamp(24px,5vw,38px);
+  padding:clamp(16px,4vw,24px);
+  border:1px solid var(--theme-border);
+  border-inline-start:5px solid var(--theme-primary-light);
+  border-radius:16px;
+  background:linear-gradient(110deg,var(--theme-soft),#f4f7ff);
+  color:var(--theme-ink);
+}
+.week-reminder h2{margin:0 0 8px;color:var(--theme-primary-dark);font-size:clamp(21px,4.4vw,26px);font-weight:900}
+.week-reminder p{margin:0;line-height:1.7}
+.cover-heading{text-align:center}
+.cover-brand{margin:0 0 10px;color:var(--theme-muted);font-size:13px;font-weight:800;letter-spacing:.07em}
+#intro .cover-heading .week-pill{background:linear-gradient(135deg,var(--theme-primary),var(--theme-button-end))}
+#intro .cover-heading h1{margin:0 0 15px;font-size:clamp(34px,7vw,48px);letter-spacing:-.025em}
+.cover-goals{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:0 0 25px;padding:0;list-style:none}
+.cover-goals li{padding:5px 11px;border-radius:999px;background:var(--c1);color:var(--theme-primary-dark);font-size:13px;font-weight:800}
+.cover-entry label{display:block;color:var(--theme-primary-dark)}
+.cover-entry select{min-height:44px;margin-bottom:16px}
+.cover-entry #startWriting{display:block;width:min(100%,450px);min-height:50px;margin-inline:auto;box-shadow:var(--theme-shadow)}
+.cover-entry .status:empty{display:none}
+@media(max-width:460px){.writing-shell{margin-top:15px}.actions button{width:100%}.rubric th,.rubric td{padding:7px 5px}}
+</style>
+</head>
+<body>
+<main class="writing-shell">
+  <section class="panel writing-cover" id="intro" aria-labelledby="coverTitle">
+    <aside class="week-reminder" aria-labelledby="weekReminderTitle">
+      <h2 id="weekReminderTitle">📚 7. hafta</h2>
+      <p>Bu hafta öğrendiğimiz yapıları kendi hayatımız üzerinden kullanıyoruz! 🌿 <strong>Önceki haftalardan eksik ödevleriniz varsa tamamlamanızı rica ediyorum.</strong> Öğrendiklerinize farklı günlerde yeniden dönmek, onları daha kolay hatırlamanıza yardımcı olur. 🧠</p>
+    </aside>
+    <header class="cover-heading">
+      <p class="cover-brand">@İSPANYOLCACIM • PROFE HAZEL</p>
+      <p class="week-pill">7. HAFTA · B1.1 · 25–26. DERS · YAZMA ÖDEVİ</p>
+      <h1 id="coverTitle" lang="es">Una carta a mi futuro yo</h1>
+      <ul class="cover-goals" aria-label="Ödev ölçütleri">
+        <li>120–150 kelime</li>
+        <li>Infinitivo + subjuntivo</li>
+        <li>100 puan</li>
+      </ul>
+    </header>
+    <div class="cover-entry">
+      <label for="introName">Adını seç</label>
+      <select id="introName"><option value="">— Adını seç —</option></select>
+      <button id="startWriting" type="button">Yazmaya Başla →</button>
+      <p class="status" id="introStatus" role="status"></p>
+    </div>
+  </section>
+  <header class="panel cover">
+    <p class="eyebrow">7. HAFTA · B1.1 · 25–26. DERS · YAZMA ÖDEVİ</p>
+    <h1 lang="es">Una carta a mi futuro yo</h1>
+    <p>120–150 kelime · Bireysel mektup · 100 puan</p>
+  </header>
+  <section class="panel" id="writing" aria-labelledby="topic" hidden>
+    <p class="eyebrow" id="studentLabel"></p>
+    <h2 id="topic" lang="es">Querido yo del futuro…</h2>
+    <p>Beş yıl sonraki kendine İspanyolca bir mektup yaz. Bu ödev bireyseldir; derste grubunla yazdığın metni kopyalama. Gerçek hayatını anlatmak istemezsen kendin için hayali bir gelecek de tasarlayabilirsin.</p><div class="note"><ul><li><strong>Mi vida actual</strong> · Şu anki hayatını kısaca anlat.</li><li><strong>Mis deseos personales</strong> · Kendin için neler istiyorsun?</li><li><strong>Mis expectativas</strong> · Çevrenden ve dünyadan neler bekliyorsun?</li><li><strong>Mi mensaje para el futuro</strong> · Gelecekteki kendine bir dilek veya mesaj bırak.</li></ul></div><div class="note"><strong>120–150 kelime</strong><p>En az 3 infinitivo yapısı, 5 subjuntivo yapısı ve 4 farklı bağlaç kullan. Mektubun bir hitabı, giriş, gelişme, sonuç ve kapanışı olsun.</p><p lang="es">Quiero… · Espero… · Prefiero… · Deseo… · Necesito… · Quiero que… · Espero que… · Ojalá… · Además · Sin embargo · Aunque · Por eso</p></div><label for="writingText">✏️ Yazma metnin</label>
+    <textarea id="writingText" lang="es" placeholder="Yazını burada yaz…"></textarea>
+    <div class="counter"><strong id="wordCount" aria-live="polite">0 / 120–150 kelime</strong><span>Hedef yapılar öğretmen tarafından bağlam içinde değerlendirilir.</span></div>
+    <h3>📊 Puanlama Cetveli</h3>
+    <table class="rubric">
+      <thead><tr><th scope="col">Kriter</th><th scope="col">Puan</th></tr></thead>
+      <tbody><tr><td>Konuya uygunluk ve dört içerik başlığı</td><td>15</td></tr><tr><td>120–150 kelime ve mektup biçimi</td><td>10</td></tr><tr><td>En az 3 uygun infinitivo yapısı</td><td>15</td></tr><tr><td>En az 5 uygun subjuntivo yapısı</td><td>25</td></tr><tr><td>En az 4 farklı bağlaç ve akıcılık</td><td>15</td></tr><tr><td>Dil bilgisi ve kelime seçimi</td><td>10</td></tr><tr><td>Yazım, noktalama ve tilde</td><td>10</td></tr></tbody>
+      <tfoot><tr><td>TOPLAM</td><td>100</td></tr></tfoot>
+    </table>
+    <label class="copy-confirm" for="copyConfirm"><input type="checkbox" id="copyConfirm"><span>📋 Yazımın bir kopyasını aldım, göndermeye hazırım.</span></label>
+    <button id="writingSubmitBtn" type="button" aria-describedby="writingSubmitHint" disabled>✔ Yazıyı Tamamladım, Teslim Et</button>
+    <p class="status" id="writingSubmitHint" role="status">Teslim etmek için yazma alanına metnini yaz.</p>
+  </section>
+  <section class="panel" id="confirmation" aria-labelledby="confirmTitle" hidden>
+    <h2 id="confirmTitle">Yazma Ödevi Teslimi</h2>
+    <p id="confirmMessage">Adını onayladığında yazın e-posta ile Profe Hazel’e gönderilecek.</p>
+    <label for="studentName">Ad Soyad</label>
+    <select id="studentName"><option value="">— Adını seç —</option></select>
+    <div class="actions"><button id="confirmBtn" type="button">📬 Ödevi Teslim Et</button><button class="secondary" id="goBack" type="button">← Yazıya Dön</button></div>
+    <p class="status" id="sendStatus" role="status"></p>
+  </section>
+  <section class="panel" id="result" aria-labelledby="resultTitle" hidden>
+    <h2 id="resultTitle" class="success">✅ Yazın teslim edildi!</h2>
+    <p id="summaryName"></p>
+    <p>Yazın Profe Hazel’e e-posta ile gönderildi. Yazma ödevin 100 puan üzerinden değerlendirilecek.</p>
+    <a href="https://www.ispanyolcacim.com/ogrenci-portali.html">Öğrenci portalına dön ↗</a>
+  </section>
+</main>
+<script>
+const EMAILJS_PUBLIC_KEY = 'xNYEbUQNiWJPvbyoJ';
+const EMAILJS_SERVICE = 'service_4ee1wh7';
+const EMAILJS_TEMPLATE = 'template_xjyyxhf';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwbAQtk4nhM73aqYCKwg0z5s5qxPaCAWeLncNVHtSQ2jHbuo7SomG4PJpOBN8C0sXzTQw/exec';
+const TASK_COLUMN = 'H7 – 25-26.Ders (Yazma Ödevi)';
+const TOPIC = 'Una carta a mi futuro yo — Querido yo del futuro…';
+const WORD_GOAL = '120–150';
+const get = id => document.getElementById(id);
+const writer = get('writingText');
+const copy = get('copyConfirm');
+const submit = get('writingSubmitBtn');
+const confirm = get('confirmBtn');
+const back = get('goBack');
+const status = get('sendStatus');
+let student = '';
+let sentEmail = false;
+let sending = false;
+
+function show(id) {
+  for (const screen of ['intro','writing','confirmation','result']) get(screen).hidden = screen !== id;
+  window.scrollTo(0,0);
+}
+function countWords(text) {
+  return (text.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:[-’'][\p{L}\p{N}\p{M}]+)*/gu) || []).length;
+}
+function submissionIssue(words = countWords(writer.value)) {
+  if (!words) return 'Teslim etmek için yazma alanına metnini yaz.';
+  if (words < 120 || words > 150) return 'Hedef 120–150 kelime. Kelime sayını kontrol et.';
+  if (!copy.checked) return 'Teslimi açmak için kopya onay kutusunu işaretle.';
+  return '';
+}
+function updateWritingState() {
+  const words = countWords(writer.value);
+  const issue = submissionIssue(words);
+  const hint = get('writingSubmitHint');
+  get('wordCount').textContent = words + ' / ' + WORD_GOAL + ' kelime';
+  submit.disabled = Boolean(issue);
+  if (hint.textContent !== issue) hint.textContent = issue;
+}
+get('startWriting').addEventListener('click', () => {
+  student = get('introName').value;
+  if (!student) {
+    get('introStatus').textContent = 'Lütfen listeden adını seç.';
+    get('introName').focus();
+    return;
+  }
+  get('studentLabel').textContent = student;
+  show('writing');
+  updateWritingState();
+  writer.focus();
+});
+writer.addEventListener('input',updateWritingState);
+copy.addEventListener('change',updateWritingState);
+submit.addEventListener('click', () => {
+  if (submissionIssue()) return;
+  get('studentName').value = student;
+  status.textContent = '';
+  show('confirmation');
+});
+back.addEventListener('click', () => show('writing'));
+confirm.addEventListener('click', async () => {
+  if (sending) return;
+  const select = get('studentName');
+  if (select.value !== student) {
+    status.className = 'status error';
+    status.textContent = 'Yazıya başladığın öğrenci adını seç.';
+    select.focus();
+    return;
+  }
+  const words = countWords(writer.value);
+  const issue = submissionIssue(words);
+  if (issue) {
+    status.className = 'status error';
+    status.textContent = issue;
+    return;
+  }
+  sending = true;
+  confirm.disabled = true;
+  back.disabled = true;
+  select.disabled = true;
+  status.className = 'status';
+  status.textContent = sentEmail ? 'Teslim kaydı gönderiliyor…' : 'Yazın e-posta ile gönderiliyor…';
+  try {
+    if (!sentEmail) {
+      const date = new Intl.DateTimeFormat('tr-TR',{
+        timeZone:'Europe/Istanbul',dateStyle:'short',timeStyle:'medium'
+      }).format(new Date());
+      emailjs.init(EMAILJS_PUBLIC_KEY);
+      await emailjs.send(EMAILJS_SERVICE,EMAILJS_TEMPLATE,{
+        student_name:student,
+        lesson:'B1.1 · H7 25–26. Ders · Yazma Ödevi (Una carta a mi futuro yo)',
+        submit_date:date,
+        writing_text:'=== BAŞLIK BİLGİLERİ ===\nAd Soyad: '+student+'\nÖdev No: B1.1 25+26\nKonu: '+TOPIC+'\nKelime sayısı: '+words+'\n\n=== YAZMA METNİ ===\n'+writer.value.trim()
+      });
+      sentEmail = true;
+      back.hidden = true;
+      get('confirmMessage').textContent = 'E-posta gönderildi. Teslim kaydı portala iletiliyor.';
+    }
+    await fetch(SCRIPT_URL,{
+      method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},
+      body:JSON.stringify({ogrenci:student,grup:'B1.1',odev:TASK_COLUMN,
+        puan:'Yazma (öğretmen değerlendirecek)',dogru:'',yanlis:''})
+    });
+    get('summaryName').textContent = student + ' · B1.1 · 25–26. Ders Yazma Ödevi';
+    show('result');
+  } catch {
+    status.className = 'status error';
+    status.textContent = sentEmail ? 'E-posta gönderildi. Portal kaydını yeniden deneyebilirsin.' : 'E-posta gönderilemedi. Yazın korunuyor, tekrar deneyebilirsin.';
+    confirm.textContent = sentEmail ? 'Portal Kaydını Yeniden Gönder' : '📬 Yeniden Gönder';
+    confirm.disabled = false;
+    back.disabled = sentEmail;
+    select.disabled = sentEmail;
+  } finally {
+    sending = false;
+  }
+});
+</script>
+</body>
+</html>
