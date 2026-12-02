@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B1.1 – H6 21-22. Ders (2. KISIM)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f0eef8;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:1.5rem 1rem}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(100,80,160,.15);max-width:780px;width:100%;padding:2rem}
+h1{color:#6c4eb8;font-size:1.2rem;margin-bottom:1rem;text-align:center}
+.pill{display:inline-block;background:#e8e0f8;color:#6c4eb8;border-radius:20px;padding:.25rem .9rem;font-size:.75rem;font-weight:700;margin-bottom:.6rem}
+.screen{display:none}
+select,button{font-family:inherit}
+select{width:100%;padding:.65rem;border:2px solid #d0c8f0;border-radius:8px;color:#333;background:#fff;margin-bottom:.9rem;outline:none;font-size:.92rem}
+.btn-start{width:100%;padding:.8rem;background:#6c4eb8;color:#fff;border:none;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer}
+.btn-start:hover{background:#5a3ea0}
+
+/* SECTION */
+.sec-header{font-size:.97rem;font-weight:800;color:#6c4eb8;margin-bottom:.6rem;padding-bottom:.4rem;border-bottom:2px solid #e8e0f8}
+.sec-ref{font-size:.78rem;color:#5a3ea0;background:#f0eef8;border:1.5px solid #d0c8f0;border-radius:8px;padding:.55rem .8rem;margin-bottom:1rem;line-height:1.8}
+
+/* DRAG QUESTION ROW */
+.dq-row{display:flex;align-items:flex-start;gap:.35rem;margin-bottom:.75rem;font-size:.88rem;color:#333;line-height:1.85}
+.dq-num{font-weight:800;color:#6c4eb8;min-width:1.7rem;flex-shrink:0;padding-top:.1rem}
+.dq-text{flex:1;min-width:0;line-height:1.85}
+
+/* DROP ZONE */
+.dz{display:inline-block;min-width:100px;min-height:26px;border:2px dashed #c8b8f0;border-radius:7px;background:#faf8ff;vertical-align:middle;padding:.1rem .4rem;font-size:.83rem;font-weight:700;color:#5a3ea0;cursor:pointer;transition:all .15s;margin:0 .15rem;white-space:nowrap}
+.dz.over{background:#e8e0f8;border-color:#6c4eb8;border-style:solid}
+.dz.filled{background:#f0ecff;border-style:solid;border-color:#9b7de0}
+.dz.ok{background:#e6f9f0;border-color:#2e9e6b;border-style:solid;color:#1a5c3a}
+.dz.err{background:#fde8e8;border-color:#d94040;border-style:solid;color:#8b0000}
+.dz-placeholder{color:#bbb;font-weight:400;font-size:.78rem}
+
+/* WORD BANK */
+.bank-label{font-size:.72rem;font-weight:700;color:#9b7de0;margin:.9rem 0 .35rem;letter-spacing:.3px;text-transform:uppercase}
+.bank{display:flex;flex-wrap:wrap;gap:.45rem;padding:.65rem;background:#f8f5ff;border-radius:10px;min-height:48px;border:1.5px solid #e8e0f8}
+.dw{display:inline-block;padding:.32rem .8rem;background:#fff;border:2px solid #c8b8f0;border-radius:8px;font-size:.83rem;color:#4a3080;font-weight:600;cursor:grab;user-select:none;touch-action:none;transition:opacity .15s,border-color .15s,background .15s}
+.dw:hover{border-color:#9b7de0;background:#ede8fc}
+.dw.dragging{opacity:.35;cursor:grabbing}
+.dw.used{opacity:.22;cursor:default;pointer-events:none}
+
+/* EXP */
+.exp-row{display:none;background:#f8f5ff;border-left:4px solid #6c4eb8;border-radius:0 7px 7px 0;padding:.5rem .8rem;font-size:.79rem;color:#444;line-height:1.6;margin:.1rem 0 .65rem 2rem;white-space:pre-wrap}
+.exp-row.show{display:block}
+.exp-ok{font-weight:700;color:#2e9e6b;display:block;margin-bottom:.15rem}
+
+/* BUTTONS */
+.btn-chk{width:100%;padding:.7rem;background:#6c4eb8;color:#fff;border:none;border-radius:10px;font-size:.92rem;font-weight:700;cursor:pointer;margin-top:1rem}
+.btn-chk:hover{background:#5a3ea0}
+.btn-chk:disabled{opacity:.38;cursor:not-allowed}
+.sec-score{text-align:center;font-size:.9rem;font-weight:700;color:#6c4eb8;margin:.5rem 0;display:none}
+.btn-next-sec{width:100%;padding:.7rem;background:#2e9e6b;color:#fff;border:none;border-radius:10px;font-size:.92rem;font-weight:700;cursor:pointer;margin-top:.5rem;display:none}
+.btn-next-sec:hover{background:#257a55}
+
+/* MC */
+.prog-bar{height:5px;background:#e8e0f8;border-radius:3px;margin-bottom:.9rem;overflow:hidden}
+.prog-fill{height:100%;background:#6c4eb8;transition:width .3s;border-radius:3px}
+.q-meta{display:flex;justify-content:space-between;font-size:.8rem;color:#888;margin-bottom:.7rem}
+.cnt{padding:.18rem .55rem;border-radius:5px;font-weight:700}
+.cok{background:#e6f9f0;color:#2e9e6b}.cerr{background:#fde8e8;color:#d94040}
+.badge-mc{display:inline-block;padding:.18rem .6rem;border-radius:5px;font-size:.7rem;font-weight:700;letter-spacing:.4px;background:#e8e0f8;color:#6c4eb8;margin-bottom:.75rem}
+.qtext{font-size:.9rem;color:#333;line-height:1.65;margin-bottom:.85rem;white-space:pre-wrap}
+.opts{display:flex;flex-direction:column;gap:.45rem;margin-bottom:.8rem}
+.ob{text-align:left;padding:.65rem .95rem;border:2px solid #d0c8f0;border-radius:8px;background:#fff;cursor:pointer;font-size:.87rem;color:#333;transition:all .13s}
+.ob:hover:not(:disabled){background:#f3effb;border-color:#9b7de0}
+.ob.ok{background:#e6f9f0;border-color:#2e9e6b;color:#1a5c3a;font-weight:600}
+.ob.err{background:#fde8e8;border-color:#d94040;color:#8b1a1a}
+.ob:disabled{cursor:default}
+.exp-mc{display:none;background:#f8f5ff;border-left:4px solid #6c4eb8;border-radius:0 8px 8px 0;padding:.75rem .9rem;font-size:.8rem;color:#444;line-height:1.6;white-space:pre-wrap;margin-bottom:.7rem}
+.exp-mc.show{display:block}
+.exp-mc .ea{font-weight:700;color:#2e9e6b;display:block;margin-bottom:.3rem}
+.nav{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:.8rem}
+.nav button{padding:.5rem 1.1rem;border-radius:8px;border:none;cursor:pointer;font-size:.87rem;font-weight:600}
+.nbk{background:#e8e0f8;color:#6c4eb8}.nnx{background:#6c4eb8;color:#fff}.nfi{background:#e05c5c;color:#fff}
+.nav button:disabled{opacity:.38;cursor:not-allowed}
+
+/* RESULT */
+.rs{text-align:center;font-size:3.2rem;font-weight:800;color:#6c4eb8;margin:.8rem 0}
+.rstats{display:flex;gap:.8rem;justify-content:center;margin-bottom:.7rem}
+.rstat{padding:.35rem .9rem;border-radius:7px;font-weight:700;font-size:.87rem}
+.rnote{text-align:center;color:#888;font-size:.8rem;margin-bottom:1.2rem}
+.bsub{width:100%;padding:1rem;background:#2e9e6b;color:#fff;border:none;border-radius:10px;font-size:1.1rem;font-weight:800;cursor:pointer;margin-bottom:.65rem}
+.bsub:hover{background:#257a55}
+.smsg{background:#e6f9f0;border:1px solid #b8f0d8;border-radius:8px;padding:.65rem;font-size:.83rem;color:#1a5c3a;display:none;margin-bottom:.65rem;font-weight:600}
+.swarn{background:#fde8e8;border:1px solid #f5c0c0;border-radius:8px;padding:.65rem .9rem;font-size:.95rem;color:#d94040;font-weight:800;text-align:center;margin-bottom:.65rem}
+.brev{width:100%;padding:.65rem;background:#e8e0f8;color:#6c4eb8;border:none;border-radius:9px;font-size:.87rem;font-weight:600;cursor:pointer}
+.revlist{display:none;flex-direction:column;gap:.65rem;margin-top:.8rem}
+.rvi{background:#fafafa;border:1px solid #e0d8f8;border-radius:8px;padding:.65rem;font-size:.8rem}
+.rvq{font-weight:700;color:#333;margin-bottom:.25rem}
+.rvg{color:#d94040;margin-bottom:.15rem}.rvc{color:#2e9e6b;margin-bottom:.25rem;font-weight:600}
+.rve{color:#555;line-height:1.5;white-space:pre-wrap}
+.res-title{text-align:center;color:#6c4eb8;font-size:1rem;font-weight:700;margin-bottom:.4rem}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center;z-index:999;padding:1rem}
+.overlay.show{display:flex}
+.cbox{background:#fff;border-radius:13px;padding:1.4rem;max-width:390px;width:100%}
+.cmsg{font-size:.88rem;color:#333;white-space:pre-wrap;margin-bottom:1.1rem;line-height:1.6}
+.cbtns{display:flex;gap:.65rem}
+.cbtns button{flex:1;padding:.65rem;border-radius:7px;border:none;font-size:.88rem;font-weight:700;cursor:pointer}
+.bcancel{background:#e8e0f8;color:#6c4eb8}.bok{background:#e05c5c;color:#fff}
+</style>
+<script src="student-roster.js" defer></script>
+<link rel="stylesheet" href="b11-theme.css?v=20261103-vivid">
+<style>.finish-bar[hidden]{display:none!important}.finish-bar{position:sticky;top:8px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff6e6;border:2px solid #e49b29;border-radius:13px;padding:10px 12px;margin:12px 0;box-shadow:0 4px 15px #d68f3030}.finish-bar strong{display:block;color:#803d10;font-size:.95rem}.finish-bar small{display:block;color:#795c37;font-size:.76rem;margin-top:4px}.finish-top{background:#a93b4b;color:#fff;border:2px solid #e4a22e;border-radius:10px;padding:11px 15px;font:inherit;font-weight:900;cursor:pointer;white-space:nowrap;box-shadow:0 0 0 3px #fff3d2}.finish-top:hover{background:#862d3a}.finish-top:focus-visible{outline:3px solid #274c9b;outline-offset:3px}@media(max-width:500px){.finish-bar{padding:8px}.finish-top{font-size:.8rem;padding:9px}.finish-bar strong{font-size:.82rem}.finish-bar small{font-size:.7rem}}</style></head>
+<body>
+<div class="card">
+  <div style="text-align:center"><div class="pill">6. HAFTA ÖDEVİ | B1.1 (21-22. DERS) · 2. KISIM</div></div>
+  <h1>&#127466;&#127480; B1.1 &ndash; H6 21-22. Ders (2. KISIM) &ndash; Subjuntivo</h1>
+
+  <div id="sIntro" class="screen" style="display:block">
+    <div style="font-size:1rem;font-weight:700;color:#6c4eb8;margin-bottom:.4rem">&#128218; Ad&#305;n&#305;z&#305; se&#231;in</div>
+    <div style="color:#888;font-size:.83rem;margin-bottom:.35rem">50 soru · 20 sürükle-bırak + 30 çoktan seçmeli · 100 puan</div>
+    <div style="color:#9b7de0;font-size:.78rem;margin-bottom:1.2rem;font-style:italic">@ispanyolcacim &bull; Profe Hazel</div>
+    <select id="selName">
+      <option value="">-- Ad&#305;n&#305;z&#305; Se&#231;in --</option>
+      <option>Ceylin &Ouml;z</option><option>Deneme &Ouml;&#287;rencisi</option>
+      <option>Esra &Ouml;z&ccedil;e&#351;meci</option><option>Gencay Agocuk</option>
+      <option>Kayhan A&ccedil;an</option><option>K&uuml;bra Bulut</option>
+      <option>Nihan Karagedik</option><option>Nur O. Demirci</option>
+      <option>Pelinsu Damgac&#305;</option><option>Simge G&uuml;ler</option>
+      <option>Ufuk Ayd&#305;n</option><option>Umre G&uuml;l</option>
+    </select>
+    <button class="btn-start" onclick="startQuiz()">&#9654; Ba&#351;la</button>
+  </div>
+
+  <div id="finishBar" class="finish-bar" hidden><div><strong>Ödevini bitir</strong><small id="finishProgress">0 / 50 soru cevaplandı</small></div><button class="finish-top" type="button" onclick="confirmFinish()">🏁 ÖDEVİ BİTİR</button></div><div id="sDrag" class="screen">
+  <header class="theme-lesson"><span aria-hidden="true">📘</span><div><h2>Subjuntivo</h2><p>B1.1 · 21–22. Ders · 2. Kısım</p></div></header></div>
+
+  <div id="sMC" class="screen">
+  <header class="theme-lesson"><span aria-hidden="true">📘</span><div><h2>Subjuntivo</h2><p>B1.1 · 21–22. Ders · 2. Kısım</p></div></header>
+    <div class="theme-status">
+    <div class="prog-bar"><div class="prog-fill" id="pFill" style="width:0%"></div></div>
+    <div class="q-meta">
+      <span id="qMeta">Soru 21 / 50</span>
+      <span><span class="cnt cok" id="cOk">&#10003; 0</span>&nbsp;<span class="cnt cerr" id="cErr">&#10007; 0</span></span>
+    </div></div>
+    <div id="mcCard"></div>
+    <div class="nav">
+      <button class="nbk" id="btnBk" onclick="mcBack()" disabled>&#8592; Geri</button>
+      <button class="nnx" id="btnNx" onclick="mcNext()" disabled>&#8594; &#304;leri</button>
+    </div>
+  </div>
+
+  <div id="sResult" class="screen">
+    <input type="hidden" id="rName">
+    <div class="res-title">B1.1 &ndash; H6 21-22. Ders (2. KISIM) &ndash; Subjuntivo</div>
+    <div class="rs"><span id="rScore">0</span>/100</div>
+    <div class="rstats">
+      <span class="rstat" style="background:#e6f9f0;color:#2e9e6b" id="rOk"></span>
+      <span class="rstat" style="background:#fde8e8;color:#d94040" id="rErr"></span>
+    </div>
+    <div class="rnote" id="rNote"></div>
+    <div class="swarn" id="swarn">&#214;DEV&#304;N&#304;Z TESLIM EDILMEDI</div>
+    <div class="smsg" id="smsg"></div>
+    <button class="bsub" id="bsub" onclick="submitResult()">&#214;DEV&#304;N&#304;Z&#304; TESLIM ET</button>
+    <button class="brev" onclick="toggleRev()">&#128269; Yanl&#305;&#351;lar&#305; G&ouml;r</button>
+    <div class="revlist" id="revList"></div>
+    <div style="margin-top:1.2rem;text-align:center">
+      <select id="rName2" onchange="document.getElementById('rName').value=this.value">
+        <option value="">-- Ad&#305;n&#305;z&#305; Se&#231;in --</option>
+        <option>Ceylin &Ouml;z</option><option>Deneme &Ouml;&#287;rencisi</option>
+        <option>Esra &Ouml;z&ccedil;e&#351;meci</option><option>Gencay Agocuk</option>
+        <option>Kayhan A&ccedil;an</option><option>K&uuml;bra Bulut</option>
+        <option>Nihan Karagedik</option><option>Nur O. Demirci</option>
+        <option>Pelinsu Damgac&#305;</option><option>Simge G&uuml;ler</option>
+        <option>Ufuk Ayd&#305;n</option><option>Umre G&uuml;l</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="cbox">
+    <div class="cmsg" id="cmsg"></div>
+    <div class="cbtns">
+      <button class="bcancel" onclick="closeOv()">&#10060; &#304;ptal</button>
+      <button class="bok" onclick="doFinish()">&#10004; Evet, Bitir</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var SURL='https://script.google.com/macros/s/AKfycbwbAQtk4nhM73aqYCKwg0z5s5qxPaCAWeLncNVHtSQ2jHbuo7SomG4PJpOBN8C0sXzTQw/exec';
+var ODEV='H6 – 21-22.Ders (2. KISIM)';
+
+var SECS=[{"title":"BÖLÜM 1 (1-10) – Boşluk Doldurma","ref":"Opciones: vivas | sea | hables | tenga | traigas | estudies | guste | sepa | dejes | nieve","words":["vivas","sea","hables","tenga","traigas","estudies","guste","sepa","dejes","nieve"],"qs":[{"n":1,"q":"No entiendo por qué siempre estás de mal humor. Me da rabia que me __________ así cuando solo intento ayudarte con tus problemas.","a":"hables","exp":"No entiendo por qué siempre estás de mal humor. Me da rabia que me hables así cuando solo intento ayudarte con tus problemas.\n(Neden hep kötü ruh halinde olduğunu anlamıyorum. Ben sadece sorunlarında sana yardım etmeye çalışırken bana böyle konuşman beni öfkelendiriyor.)\n\"Me da rabia que\" ifadesi bir kızgınlık/duygu belirttiği için Subjuntivo tetikler."},{"n":2,"q":"He visto el tráiler de la nueva película y no me convence. No creo que __________ tan interesante como dicen los críticos en la televisión.","a":"sea","exp":"He visto el tráiler de la nueva película y no me convence. No creo que sea tan interesante como dicen los críticos en la televisión.\n(Yeni filmin fragmanını izledim ve beni ikna etmedi. Televizyondaki eleştirmenlerin dediği kadar ilginç olduğuna inanmıyorum.)\n\"No creer que\" yapısı bir şüphe ve inanmama belirttiği için Subjuntivo ile devam eder."},{"n":3,"q":"Sé que vas a ir al supermercado ahora mismo. Te pido que me __________ un poco de queso manchego para la cena de esta noche.","a":"traigas","exp":"Sé que vas a ir al supermercado ahora mismo. Te pido que me traigas un poco de queso manchego para la cena de esta noche.\n(Şu an süpermarkete gideceğini biliyorum. Bu akşamlaki akşam yemeği için bana biraz Manchego peyniri getirmeni rica ediyorum.)\n\"Pedir que\" fiili bir başkasından bir ricada bulunmayı ifade ettiği için Subjuntivo gerektirir."},{"n":4,"q":"Mucha gente trabaja duro pero no gana lo suficiente. Me parece injusto que una persona __________ que trabajar más de doce horas al día para sobrevivir.","a":"tenga","exp":"Mucha gente trabaja duro pero no gana lo suficiente. Me parece injusto que una persona tenga que trabajar más de doce horas al día para sobrevivir.\n(Pek çok insan çok çalışıyor ama yeterince kazanmıyor. Bir insanın hayatta kalmak için günde on iki saatten fazla çalışmak zorunda olması bana adaletsiz geliyor.)\n\"Me parece injusto que\" bir değer yargısı (valoración) bildirdiği için Subjuntivo kullanılır."},{"n":5,"q":"Estoy estudiando gramática todas las tardes sin falta. Lo hago para que mi profesora __________ que estoy progresando mucho en mis clases.","a":"sepa","exp":"Estoy estudiando gramática todas las tardes sin falta. Lo hago para que mi profesora sepa que estoy progresando mucho en mis clases.\n(Her akşam hiç aksatmadan gramer çalışıyorum. Bunu, öğretmenimin derslerimde çok ilerlediğimi bilmesi için yapıyorum.)\nAmaç bildiren \"para que\" bağlacından sonra her zaman Subjuntivo gelir."},{"n":6,"q":"El cielo está muy oscuro y hace bastante frío hoy. Es posible que __________ en las montañas de los alrededores de la ciudad este fin de semana.","a":"nieve","exp":"El cielo está muy oscuro y hace bastante frío hoy. Es posible que nieve en las montañas de los alrededores de la ciudad este fin de semana.\n(Gökyüzü çok karanlık ve bugün hava oldukça soğuk. Bu hafta sonu şehrin çevresindeki dağlara kar yağması muhtemel.)\n\"Es posible que\" olasılık bildirdiği için Subjuntivo kullanılır."},{"n":7,"q":"Espero que te __________ mucho el regalo que te he comprado en Estambul; es algo muy especial para ti.","a":"guste","exp":"Espero que te guste mucho el regalo que te he comprado en Estambul; es algo muy especial para ti.\n(Umarım İstanbul’dan senin için aldığım hediyeyi çok beğenirsin; senin için çok özel bir şey.)\n\"Esperar que\" bir umut ve dilek belirttiği için Subjuntivo ile kullanılır."},{"n":8,"q":"Tu habitación está siempre muy desordenada. No voy a dejar que __________ la ropa sucia tirada por todo el suelo de la casa.","a":"dejes","exp":"Tu habitación está siempre muy desordenada. No voy a dejar que dejes la ropa sucia tirada por todo el suelo de la casa.\n(Odan her zaman çok dağınık. Kirli kıyafetleri evin her yerinde yerlere atılmış halde bırakmana izin vermeyeceğim.)\n\"No dejar que\" (izin vermemek) bir irade ve yasaklama belirttiği için Subjuntivo alır."},{"n":9,"q":"Me encanta que __________ en una ciudad tan bonita como Antalya; aquí siempre hay algo interesante que hacer.","a":"vivas","exp":"Me encanta que vivas en una ciudad tan bonita como Antalya; aquí siempre hay algo interesante que hacer.\n(Antalya gibi güzel bir şehirde yaşıyor olman hoşuma gidiyor; burada her zaman yapacak ilginç bir şeyler var.)\n\"Me encanta que\" hoşlanma ve duygu belirttiği için Subjuntivo gerektirir."},{"n":10,"q":"Si quieres aprobar el examen del DELE, hace falta que __________ español al menos dos horas cada día.","a":"estudies","exp":"Si quieres aprobar el examen del DELE, hace falta que estudies español al menos dos horas cada día.\n(DELE sınavını geçmek istiyorsan, her gün en az iki saat İspanyolca çalışman gerekiyor.)\n\"Hace falta que\" gereklilik bildiren bir yapı olduğu için Subjuntivo ile kullanılır."}]},{"title":"BÖLÜM 2 (11-20) – Boşluk Doldurma","ref":"Opciones: grite | sepa | ocurra | te cuiden | pille | invierta | vayas | tengas | contestes | tenga","words":["grite","sepa","ocurra","te cuiden","pille","invierta","vayas","tengas","contestes","tenga"],"qs":[{"n":11,"q":"No entiendo por qué estás tan enfadada conmigo. Me extraña mucho que no me __________ a los mensajes de WhatsApp desde ayer.","a":"contestes","exp":"No entiendo por qué estás tan enfadada conmigo. Me extraña mucho que no me contestes a los mensajes de WhatsApp desde ayer.\n(Bana neden bu kadar kızgın olduğunu anlamıyorum. Dünden beri WhatsApp mesajlarıma cevap vermemen beni çok şaşırtıyor.)\n\"Me extraña que\" şaşırma/duygu bildirdiği için Subjuntivo ile devam eder."},{"n":12,"q":"Tus padres son muy generosos y siempre te apoyan. Es lógico que __________ de ti cuando tienes problemas personales.","a":"te cuiden","exp":"Es lógico que se cuiden de ti cuando tienes problemas personales.\n(Ailen çok cömert ve seni her zaman destekliyorlar. Kişisel sorunların olduğunda seninle ilgilenmeleri/seni korumaları mantıklıdır.)\n\"Es lógico que\" mantıksal bir yargı belirttiği için Subjuntivo tetikler."},{"n":13,"q":"No me importa que te __________ de fiesta con tus amigos, pero por favor avísame cuando llegues a casa para no preocuparme.","a":"vayas","exp":"No me importa que te vayas de fiesta con tus amigos, pero por favor avísame cuando llegues a casa para no preocuparme.\n(Arkadaşlarınla partiye gitmen umurumda değil/benim için sorun değil, ama lütfen merak etmemem için eve vardığında bana haber ver.)\n\"No me importa que\" bir durumun özne üzerindeki etkisini/duygusunu belirttiği için Subjuntivo alır."},{"n":14,"q":"La biblioteca es un lugar de estudio y silencio. No permiten que nadie __________ o haga ruido mientras los demás están trabajando.","a":"grite","exp":"La biblioteca es un lugar de estudio y silencio. No permiten que nadie grite o haga ruido mientras los demás están trabajando.\n(Kütüphane çalışma ve sessizlik yeridir. Diğerleri çalışırken kimsenin bağırmasına veya gürültü yapmasına izin vermiyorlar.)\n\"No permitir que\" izin vermeme/yasak bildirdiği için Subjuntivo gerektirir."},{"n":15,"q":"No es verdad que Harun __________ todo sobre la sorpresa que estamos preparando para su cumpleaños; todavía es un secreto.","a":"sepa","exp":"No es verdad que Harun sepa todo sobre la sorpresa que estamos preparando para su cumpleaños; todavía es un secreto.\n(Harun’un doğum günü için hazırladığımız sürpriz hakkında her şeyi bildiği doğru değil; hala bir sır.)\n\"No es verdad que\" bir gerçeği reddettiği/şüpheye düşürdüğü için Subjuntivo ile kullanılır."},{"n":16,"q":"Resulta lamentable que el gobierno no __________ más dinero en la educación y en la sanidad pública de este país.","a":"invierta","exp":"Resulta lamentable que el gobierno no invierta más dinero en la educación y en la sanidad pública de este país.\n(Hükümetin bu ülkenin eğitimine ve halk sağlığına daha fazla para yatırmaması acınası/üzücü bir durum.)\n\"Resulta lamentable que\" üzüntü ve eleştirel bir yargı belirttiği için Subjuntivo alır."},{"n":17,"q":"¡Qué pena que no __________ tiempo para venir con nosotros a la playa este fin de semana! Lo vamos a pasar muy bien.","a":"tengas","exp":"¡Qué pena que no tengas tiempo para venir con nosotros a la playa este fin de semana!\n(Bu hafta sonu bizimle plaja gelmek için vaktinin olmaması ne yazık/ne acı!)\n\"Qué pena que\" üzüntü bildiren bir ünlem yapısı olduğu için Subjuntivo ile devam eder."},{"n":18,"q":"Busco un apartamento en el centro de la ciudad que __________ mucha luz natural y una terraza con vistas al mar.","a":"tenga","exp":"Busco un apartamento en el centro de la ciudad que tenga mucha luz natural y una terraza con vistas al mar.\n(Şehir merkezinde çok doğal ışık alan ve deniz manzaralı terası olan bir daire arıyorum.)\nHenüz bulunmamış, hayali veya arınan bir özellikten bahsedildiği için \"Busco un/una ... que\" yapısı Subjuntivo gerektirir."},{"n":19,"q":"Me asusta que __________ algo malo en el mundo debido al cambio climático; tenemos que cuidar más el planeta.","a":"ocurra","exp":"Me asusta que ocurra algo malo en el mundo debido al cambio climático; tenemos que cuidar más el planeta.\n(İklim değişikliği nedeniyle dünyada kötü bir şey olmasından korkuyorum; gezegene daha çok bakmalıyız.)\n\"Me asusta que\" bir korku/duygu belirttiği için Subjuntivo tetikleyicisidir."},{"n":20,"q":"Te lo cuento ahora para que no te __________ por sorpresa cuando veas a Zeynep en la oficina el lunes por la mañana.","a":"pille","exp":"Te lo cuento ahora para que no te pille por sorpresa cuando veas a Zeynep en la oficina el lunes por la mañana.\n(Pazartesi sabahı ofiste Zeynep’i gördüğünde seni hazırlıksız yakalamasin/şaşırtmasın diye bunu sana şimdi anlatıyorum.)\n\"Para que\" (amaç bildiren bağlaç) her zaman Subjuntivo ile kullanılır."}]}];
+var MC=[{"q":"Veo que Juan __________ mucho para sus clases, por eso no me sorprende que __________ buenas notas siempre.","o":["estudia / saque","estudie / saca","estudia / saca","estudie / saque"],"a":0,"exp":"\"Veo que Juan estudia mucho para sus clases, por eso no me sorprende que saque buenas notas siempre.\"\n(Juan'dan çok çalıştığını görüyorum, bu yüzden hep iyi not alması beni şaşırtmıyor.)\nİlk kısım bir tespit/gözlemdir (Indicativo), ikinci kısım \"me sorprende que\" ile duygu belirtir (Subjuntivo)."},{"q":"Es cierto que Lucía __________ mucho trabajo, pero dudo que __________ tiempo para venir al cine con nosotros.","o":["tenga / tiene","tiene / tenga","tenga / tenga","tiene / tiene"],"a":1,"exp":"\"Es cierto que Lucía tiene mucho trabajo, pero dudo que tenga tiempo...\"\n(Lucía'nın çok işi olduğu doğru ama vaktinin olduğundan şüpheliyim.)\n\"Es cierto\" kesinlik bildirir (Indicativo), \"Dudar\" şüphe bildirir (Subjuntivo)."},{"q":"Sé que Harun __________ en Antalya, pero mi madre quiere que __________ a visitarnos a Esmirna pronto.","o":["viva / venga","vive / viene","vive / venga","viva / viene"],"a":2,"exp":"\"Sé que Harun vive en Antalya, pero mi madre quiere que venga...\"\n(Harun'un Antalya'da yaşadığını biliyorum ama annem gelmesini istiyor.)\nBilgi verme \"Saber\" (Indicativo) gerektirirken, başkasından istek \"Querer que\" (Subjuntivo) gerektirir."},{"q":"No es verdad que Zeynep __________ enferma; yo veo que ella __________ muy contenta hoy.","o":["está / esté","está / está","esté / esté","esté / está"],"a":3,"exp":"\"No es verdad que Zeynep esté enferma; yo veo que ella está muy contenta...\"\n(Zeynep'in hasta olduğu doğru değil; onun çok mutlu olduğunu görüyorum.)\nBir gerçeği inkar etmek \"No es verdad\" (Subjuntivo) alırken, doğrudan gözlem \"Ver\" (Indicativo) alır."},{"q":"Me da pena que no __________ sol hoy, ya que está claro que __________ a llover muy pronto.","o":["hace / vaya","haga / vaya","hace / va","haga / va"],"a":3,"exp":"\"Me da pena que no haga sol hoy, ya que está claro que va a llover...\"\n(Güneş olmaması beni üzüyor çünkü yağmur yağaceğı net.)\nDuygu belirtme (Subjuntivo), netlik belirtme \"Está claro\" (Indicativo) gerektirir."},{"q":"Creo que el examen __________ fácil, pero me asusta que __________ algunas preguntas muy difíciles.","o":["es / hay","sea / haya","es / haya","sea / hay"],"a":2,"exp":"\"Creo que el examen es fácil, pero me asusta que haya...\"\n(Sınavın kolay olduğuna inanıyorum ama zor sorular olmasından korkuyorum.)\n\"Creo que\" olumlu inançtır (Indicativo), \"Me asusta que\" korku/duygu bildirir (Subjuntivo)."},{"q":"Está claro que tú __________ mucho talento; por eso quiero que __________ un gran proyecto este año.","o":["tengas / hagas","tienes / hagas","tienes / haces","tengas / haces"],"a":1,"exp":"\"Está claro que tú tienes mucho talento; por eso quiero que hagas...\"\n(Yetenekli olduğun açık; bu yüzden proje yapmanı istiyorum.)\nNetlik (Indicativo), başkasına yönelik istek (Subjuntivo)."},{"q":"Te digo que el libro __________ muy bueno, así que te aconsejo que lo __________ pronto.","o":["es / leas","sea / lees","es / lees","sea / leas"],"a":0,"exp":"\"Te digo que el libro es muy bueno, así que te aconsejo que lo leas...\"\n(Kitabın iyi olduğunu söylüyorum, okumanı tavsiye ederim.)\nBilgi aktarımı \"Decir\" (Indicativo), tavsiye verme \"Aconsejar\" (Subjuntivo)."},{"q":"Noto que el clima __________ mucho, por eso es importante que __________ más el medio ambiente.","o":["cambia / cuidemos","cambie / cuidamos","cambia / cuidamos","cambie / cuidemos"],"a":0,"exp":"\"Noto que el clima cambia mucho, por eso es importante que cuidemos...\"\n(İklimin değiştiğini fark ediyorum, çevreyi korumamız önemli.)\nTespit (Indicativo), gereklilik (Subjuntivo)."},{"q":"Parece que Alex __________ cansado; sugiero que __________ un poco de café antes de estudiar.","o":["esté / bebe","está / bebe","está / beba","esté / beba"],"a":2,"exp":"\"Parece que Alex está cansado; sugiero que beba...\"\n(Alex yorgun görünüyor; kahve içmesini öneririm.)\nGözlem (Indicativo), öneri \"Sugerir\" (Subjuntivo)."},{"q":"Busco un hotel que __________ barato porque sé que los precios __________ muy altos este año.","o":["es / son","sea / sean","es / sean","sea / son"],"a":3,"exp":"\"Busco un hotel que sea barato porque sé que los precios son muy altos...\"\n(Ucuz olan bir otel arıyorum çünkü fiyatların yüksek olduğunu biliyorum.)\nBelirsiz bir özellik arayışı (Subjuntivo), kesin bilgi (Indicativo)."},{"q":"Es evidente que Zeytin __________ hambre; me alegra que __________ toda su comida hoy.","o":["tenga / coma","tiene / coma","tiene / come","tenga / come"],"a":1,"exp":"\"Es evidente que Zeytin tiene hambre; me alegra que coma...\"\n(Zeytin'in aç olduğu aşikar; yemeğini yemesine seviniyorum.)\nBelirginlik (Indicativo), duygu (Subjuntivo)."},{"q":"Supongo que Lucía __________ en casa, pero prefiero que __________ al parque con nosotros.","o":["esté / venga","está / venga","está / viene","esté / viene"],"a":1,"exp":"\"Supongo que Lucía está en casa, pero prefiero que venga...\"\n(Sanırım Lucia evde ama gelmesini tercih ederim.)\nOlumlu tahmin (Indicativo), tercih belirtme (Subjuntivo)."},{"q":"No creo que David __________ la verdad, aunque es obvio que __________ algo extraño en su cara.","o":["sabe / hay","sepa / haya","sabe / haya","sepa / hay"],"a":3,"exp":"\"No creo que David sepa la verdad, aunque es obvio que hay...\"\n(David'in doğruyu bildiğine inanmıyorum ama yüzünde bir şey olduğu ortada.)\nŞüphe/İnanmama (Subjuntivo), netlik (Indicativo)."},{"q":"Veo que la puerta __________ abierta; me extraña que nadie la __________ cerrado todavía.","o":["está / haya","esté / ha","está / ha","esté / haya"],"a":0,"exp":"\"Veo que la puerta está abierta; me extraña que nadie la haya cerrado...\"\n(Kapının açık olduğunu görüyorum, kapatılmamış olması beni şaşırtıyor.)\nGözlem (Indicativo), şaşırma/duygu (Subjuntivo)."},{"q":"Es verdad que nosotros __________ mucho español, pero es necesario que __________ un poco más cada día.","o":["sepamos / estudiemos","sabemos / estudiamos","sabemos / estudiemos","sepamos / estudiamos"],"a":2,"exp":"\"Es verdad que sabemos mucho español, pero es necesario que estudiemos...\"\n(Bildiğimiz doğru ama çalışmamız gerek.)\nDoğrulama/Gerçek (Indicativo), gereklilik (Subjuntivo)."},{"q":"Pienso que la película __________ a las ocho, así que espero que tú __________ a tiempo.","o":["empiece / vienes","empieza / vienes","empieza / vengas","empiece / vengas"],"a":2,"exp":"\"Pienso que la película empieza a las ocho, así que espero que tú vengas...\"\n(Sekizde başladığını düşünüyorum, umarım gelirsin.)\nİnanç/Düşünce (Indicativo), umut/beklenti (Subjuntivo)."},{"q":"Entiendo que tú __________ problemas, pero te pido que __________ con calma sobre este asunto.","o":["tienes / hables","tengas / hablas","tienes / hablas","tengas / hables"],"a":0,"exp":"\"Entiendo que tienes problemas, pero te pido que hables...\"\n(Sorunların olduğunu anlıyorum ama sakin konuşmanı rica ediyorum.)\nDurumu kabul etme (Indicativo), rica/istek (Subjuntivo)."},{"q":"No es seguro que __________ sol mañana, pero es cierto que hoy __________ muy buen tiempo.","o":["hace / hace","haga / haga","hace / haga","haga / hace"],"a":3,"exp":"\"No es seguro que haga sol mañana, pero es cierto que hoy hace...\"\n(Yarın güneş olacağı kesin değil ama bugün havanın iyi olduğu gerçek.)\nBelirsizlik (Subjuntivo), kesinlik/gerçek (Indicativo)."},{"q":"Quizás ellos __________ tarde a la reunión, porque noto que el tráfico __________ muy lento hoy.","o":["llegan / esté","lleguen / está","llegan / está","lleguen / esté"],"a":1,"exp":"\"Quizás lleguen tarde, porque noto que el tráfico está lento...\"\n(Belki geç kalırlar çünkü trağiğin yavaş olduğunu fark ediyorum.)\nOlasılık \"Quizás\" (Subjuntivo), tespit/fark etme (Indicativo)."},{"q":"Observo que el niño __________ mucho, por eso es mejor que __________ a dormir ahora mismo.","o":["llora / vaya","llore / va","llora / va","llore / vaya"],"a":0,"exp":"\"Observo que el niño llora mucho, por eso es mejor que vaya...\"\n(Çocuğun ağladığını gözlemliyorum, uyuması daha iyi.)\nGözlem (Indicativo), yargı/öneri (Subjuntivo)."},{"q":"Dudo que Lucía __________ la respuesta, a pesar de que sé que ella __________ mucho para este examen.","o":["sabe / estudie","sepa / estudie","sabe / estudia","sepa / estudia"],"a":3,"exp":"\"Dudo que Lucía sepa la respuesta, a pesar de que sé que ella estudia...\"\n(Bildiğinden şüpheliyim oysa çalıştığını biliyorum.)\nŞüphe (Subjuntivo), kesin bilgi (Indicativo)."},{"q":"Es lógico que tú __________ nervioso; está claro que este examen __________ muy difícil.","o":["estás / es","estés / es","estás / sea","estés / sea"],"a":1,"exp":"\"Es lógico que estés nervioso; está claro que este examen es...\"\n(Gergin olman mantıklı; sınavın zor olduğu ortada.)\nMantıksal yargı (Subjuntivo), netlik (Indicativo)."},{"q":"No me importa que tú __________ tarde, pero es verdad que siempre __________ lo mismo para justificarte.","o":["llegas / digas","llegues / digas","llegues / dices","llegas / dices"],"a":2,"exp":"\"No me importa que llegues tarde, pero es verdad que siempre dices...\"\n(Geç gelmen umurumda değil ama hep aynı şeyi söylediğin doğru.)\nÖnemsememe/Etki (Subjuntivo), gerçek/onaylama (Indicativo)."},{"q":"Espero que Zeynep __________ el correo pronto, porque sé que ella __________ el ordenador ahora mismo.","o":["lee / use","lea / use","lea / usa","lee / usa"],"a":2,"exp":"\"Espero que Zeynep lea el correo, porque sé que ella usa...\"\n(Umarım okur çünkü bilgisayarı kullandığını biliyorum.)\nBeklenti (Subjuntivo), bilgi (Indicativo)."},{"q":"Pienso que Antalya __________ una ciudad preciosa, pero me da pena que __________ tanto ruido en el centro.","o":["sea / hay","es / haya","es / hay","sea / haya"],"a":1,"exp":"\"Pienso que Antalya es una ciudad preciosa, pero me da pena que haya...\"\n(Güzel bir şehir olduğunu düşünüyorum ama gürültü olması beni üzüyor.)\nDüşünce/İnanç (Indicativo), duygu (Subjuntivo)."},{"q":"Noto que el ordenador __________ roto; te aconsejo que __________ a un técnico pronto.","o":["está / llames","esté / llamas","está / llamas","esté / llames"],"a":0,"exp":"\"Noto que el ordenador está roto; te aconsejo que llames...\"\n(Bozuk olduğunu fark ediyorum, birini aramanı öneririm.)\nTespit (Indicativo), tavsiye (Subjuntivo)."},{"q":"No niego que tú __________ razón, pero prefiero que __________ otras opciones.","o":["tengas / mires","tienes / miras","tengas / miras","tienes / mires"],"a":3,"exp":"\"No niego que tienes razón, pero prefiero que mires...\"\n(Haklı olduğunu inkar etmiyorum ama bakmanı tercih ederim.)\nİnkardan kaçınma/Onaylama (Indicativo), tercih (Subjuntivo)."},{"q":"Me asusta que la gente __________ basura, aunque veo que la calle __________ limpia hoy.","o":["tira / esté","tire / esté","tira / está","tire / está"],"a":3,"exp":"\"Me asusta que la gente tire basura, aunque veo que la calle está...\"\n(Çöp atmaları beni korkutuyor oysa sokağın temiz olduğunu görüyorum.)\nKorku/Duygu (Subjuntivo), gözlem (Indicativo)."},{"q":"Es obvio que Roberto __________ cansado, por eso le pido que __________ un poco más.","o":["esté / descanse","está / descansa","está / descanse","esté / descansa"],"a":2,"exp":"\"Es obvio que Roberto está cansado, por eso le pido que descanse...\"\n(Yorgun olduğu ortada, bu yüzden dinlenmesini rica ediyorum.)\nNetlik (Indicativo), rica/istek (Subjuntivo)."}];
+var DRAG_COUNT=20;
+var TOTAL=50;
+// STATE
+var curSec=0;
+var DA={};   // {qnum: word}
+var DS={};   // {qnum: 0|1}
+var SC={};   // {secIdx: true}
+var dragTotalOk=0,dragTotalErr=0;
+var mcAns=[],mcScores=[],mcOk=0,mcErr=0,mcCur=0;
+var curDrag=null;
+
+function esc(s){if(!s)return'';return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');}
+function nrm(s){
+  if(!s)return'';
+  s=s.toLowerCase().replace(/\u0131/g,'i');
+  s=s.replace(/[\u00a1\u00bf!?,.:;'"()\-]/g,'');
+  s=s.replace(/[àáâãäå]/g,'a').replace(/[èéêë]/g,'e').replace(/[ìíîï]/g,'i').replace(/[òóôõö]/g,'o').replace(/[ùúûüű]/g,'u').replace(/ñ/g,'n').replace(/ç/g,'c');
+  return s.replace(/\s+/g,' ').trim();
+}
+function shuffle(a){var r=a.slice();for(var i=r.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=r[i];r[i]=r[j];r[j]=t;}return r;}
+function showScreen(id){
+  ['sIntro','sDrag','sMC','sResult'].forEach(function(x){document.getElementById(x).style.display='none';});
+  document.getElementById(id).style.display='block';
+  document.getElementById('finishBar').hidden=!(id==='sDrag'||id==='sMC');updateProgress();
+}
+
+function startQuiz(){
+  var n=document.getElementById('selName').value;
+  if(!n){alert('Lütfen adınızı seçin.');return;}
+  document.getElementById('rName').value=n;
+  document.getElementById('rName2').value=n;
+  curSec=0;
+  showScreen('sDrag');
+  renderSection(0);
+}
+
+function renderSection(si){
+  var sec=SECS[si];
+  var sw=shuffle(sec.words);
+  var html='<div style="border:1.5px solid #e0d8f8;border-radius:12px;padding:1.3rem;background:#faf8ff">';
+  html+='<div class="sec-header">&#128315; '+esc(sec.title)+'</div>';
+
+  // Questions with inline drop zone replacing __________
+  sec.qs.forEach(function(q){
+    html+='<div class="dq-row">';
+    html+='<span class="dq-num">'+q.n+'.</span>';
+    var parts=q.q.split('__________');
+    if(parts.length>=2){
+      html+='<span class="dq-text">'+esc(parts[0])+'<span class="dz" id="dz'+q.n+'" data-n="'+q.n+'" data-si="'+si+'"><span class="dz-placeholder">buraya s\u00fcr\u00fckle</span></span>'+esc(parts[1])+'</span>';
+    } else {
+      html+='<span class="dq-text">'+esc(q.q)+'</span>';
+      html+='<span class="dz" id="dz'+q.n+'" data-n="'+q.n+'" data-si="'+si+'"><span class="dz-placeholder">buraya s\u00fcr\u00fckle</span></span>';
+    }
+    html+='</div>';
+    html+='<div class="exp-row" id="ex'+q.n+'"></div>';
+  });
+
+  html+='<div class="bank-label">KEL\u0130ME HAVUZU</div>';
+  html+='<div class="bank" id="bank'+si+'">';
+  sw.forEach(function(w,wi){
+    html+='<div class="dw" id="dw'+si+'_'+wi+'" data-w="'+esc(w)+'" data-si="'+si+'" draggable="true">'+esc(w)+'</div>';
+  });
+  html+='</div>';
+  html+='<button class="btn-chk" id="chk'+si+'" onclick="chkSec('+si+')" disabled>&#10003; B\u00f6l\u00fcm\u00fc Kontrol Et</button>';
+  html+='<div class="sec-score" id="ss'+si+'"></div>';
+  if(si<SECS.length-1){
+    html+='<button class="btn-next-sec" id="nxs'+si+'" onclick="nextSec()">Sonraki B\u00f6l\u00fcm &rarr;</button>';
+  } else {
+    html+=MC.length?'<button class="btn-next-sec" id="nxs'+si+'" onclick="goMC()">Çoktan seçmeli sorular &rarr;</button>':'<button class="btn-next-sec" id="nxs'+si+'" onclick="confirmFinish()">🏁 Ödevi bitir</button>';
+  }
+  html+='</div>';
+
+  document.getElementById('sDrag').innerHTML=html;
+  window.scrollTo(0,0);
+  setupDragEvents(si);
+}
+
+function setupDragEvents(si){
+  // Word drag events
+  document.querySelectorAll('.dw').forEach(function(el){
+    el.addEventListener('dragstart',function(e){
+      if(el.classList.contains('used'))return;
+      curDrag=el;el.classList.add('dragging');
+      e.dataTransfer.setData('text','x');
+    });
+    el.addEventListener('dragend',function(){el.classList.remove('dragging');});
+    attachTouch(el,si);
+  });
+  // Drop zone events
+  document.querySelectorAll('.dz').forEach(function(zone){
+    zone.addEventListener('dragover',function(e){e.preventDefault();zone.classList.add('over');});
+    zone.addEventListener('dragleave',function(){zone.classList.remove('over');});
+    zone.addEventListener('drop',function(e){e.preventDefault();zone.classList.remove('over');doDrop(zone,si);});
+    // Click to remove
+    zone.addEventListener('click',function(){
+      if(zone.classList.contains('filled')&&!SC[si]){clearZone(zone,si);}
+    });
+  });
+  updChkBtn(si);
+}
+
+function doDrop(zone,si){
+  if(!curDrag||curDrag.classList.contains('used'))return;
+  if(SC[si])return;
+  var n=parseInt(zone.getAttribute('data-n'));
+  // If zone already filled, return old word to bank
+  if(DA[n]!==undefined){returnWord(si,DA[n]);}
+  var w=curDrag.getAttribute('data-w');
+  DA[n]=w;
+  zone.innerHTML=esc(w);
+  zone.classList.add('filled');
+  zone.classList.remove('ok','err','over');
+  curDrag.classList.add('used');
+  curDrag=null;
+  updChkBtn(si);
+}
+
+function clearZone(zone,si){
+  var n=parseInt(zone.getAttribute('data-n'));
+  if(DA[n]===undefined)return;
+  returnWord(si,DA[n]);
+  delete DA[n];
+  zone.innerHTML='<span class="dz-placeholder">buraya s\u00fcr\u00fckle</span>';
+  zone.classList.remove('filled','ok','err');
+  updChkBtn(si);
+}
+
+function returnWord(si,w){
+  var bank=document.getElementById('bank'+si);
+  if(!bank)return;
+  bank.querySelectorAll('.dw').forEach(function(el){
+    if(el.getAttribute('data-w')===w&&el.classList.contains('used')){
+      el.classList.remove('used');
+    }
+  });
+}
+
+function updChkBtn(si){
+  updateProgress();
+  if(SC[si])return;
+  var sec=SECS[si];
+  var all=sec.qs.every(function(q){return DA[q.n]!==undefined;});
+  var btn=document.getElementById('chk'+si);
+  if(btn)btn.disabled=!all;
+}
+
+function chkSec(si){
+  if(SC[si])return;
+  SC[si]=true;
+  var sec=SECS[si];
+  var ok=0,err=0;
+  sec.qs.forEach(function(q){
+    var given=DA[q.n]||'';
+    var correct=nrm(given)===nrm(q.a);
+    DS[q.n]=correct?1:0;
+    if(correct)ok++;else err++;
+    var zone=document.getElementById('dz'+q.n);
+    if(zone){
+      zone.classList.remove('filled','over');
+      zone.classList.add(correct?'ok':'err');
+      zone.innerHTML=esc(given||'(boş)');
+    }
+    var expEl=document.getElementById('ex'+q.n);
+    if(expEl){
+      expEl.innerHTML='<span class="exp-ok">&#10003; Do\u011fru cevap: '+esc(q.a)+'</span>'+esc(q.exp);
+      expEl.classList.add('show');
+    }
+  });
+  dragTotalOk+=ok;dragTotalErr+=err;
+  var ssEl=document.getElementById('ss'+si);
+  if(ssEl){ssEl.style.display='block';ssEl.textContent=sec.qs.length+' sorudan '+ok+' do\u011fru';}
+  var btn=document.getElementById('chk'+si);if(btn)btn.disabled=true;
+  var bank=document.getElementById('bank'+si);
+  if(bank)bank.querySelectorAll('.dw').forEach(function(el){el.draggable=false;el.style.cursor='default';});
+  var nxBtn=document.getElementById('nxs'+si);
+  if(nxBtn)nxBtn.style.display='block';
+}
+
+function nextSec(){
+  curSec++;
+  if(curSec<SECS.length){renderSection(curSec);}
+}
+
+function goMC(){
+  showScreen('sMC');
+  renderMC();
+}
+
+// TOUCH DRAG
+function attachTouch(el,si){
+  var clone=null,lastZone=null;
+  el.addEventListener('touchstart',function(e){
+    if(el.classList.contains('used')||el.draggable===false)return;
+    e.preventDefault();
+    curDrag=el;
+    clone=el.cloneNode(true);
+    clone.style.cssText='position:fixed;opacity:.85;pointer-events:none;z-index:9999;margin:0;min-width:120px;text-align:center';
+    document.body.appendChild(clone);
+    el.classList.add('dragging');
+  },{passive:false});
+  el.addEventListener('touchmove',function(e){
+    e.preventDefault();if(!clone)return;
+    var t=e.touches[0];
+    clone.style.left=(t.clientX-clone.offsetWidth/2)+'px';
+    clone.style.top=(t.clientY-clone.offsetHeight/2)+'px';
+    var under=document.elementFromPoint(t.clientX,t.clientY);
+    if(lastZone&&lastZone!==under)lastZone.classList.remove('over');
+    if(under&&under.classList.contains('dz')){under.classList.add('over');lastZone=under;}
+    else lastZone=null;
+  },{passive:false});
+  el.addEventListener('touchend',function(e){
+    e.preventDefault();
+    el.classList.remove('dragging');
+    if(clone){document.body.removeChild(clone);clone=null;}
+    if(lastZone){lastZone.classList.remove('over');doDrop(lastZone,si);lastZone=null;}
+    curDrag=null;
+  },{passive:false});
+}
+
+// MC
+function renderMC(){
+  var i=mcCur;var q=MC[i];
+  var done=mcAns[i]!==undefined;
+  var L=['A','B','C','D'];
+  var h='<div class="badge-mc">🇪🇸 ÇOKTAN SEÇMELİ · 21–50</div>';
+  h+='<div class="qtext">'+esc(q.q)+'</div><div class="opts">';
+  for(var j=0;j<q.o.length;j++){
+    var cl='ob',di='';
+    if(done){di='disabled';if(j===q.a)cl+=' ok';else if(j===mcAns[i]&&mcAns[i]!==q.a)cl+=' err';}
+    h+='<button class="'+cl+'" '+di+' onclick="pickMC('+j+')"><strong>'+L[j]+')</strong> '+esc(q.o[j])+'</button>';
+  }
+  h+='</div>';
+  if(done){h+='<div class="exp-mc show"><span class="ea">&#10003; Do\u011fru cevap: '+esc(q.o[q.a])+'</span>'+esc(q.exp)+'</div>';}
+  document.getElementById('mcCard').innerHTML=h;
+  document.getElementById('btnBk').disabled=(i===0);
+  document.getElementById('btnNx').disabled=(!done||i===MC.length-1);
+  document.getElementById('qMeta').textContent='Soru '+(DRAG_COUNT+1+i)+' / '+TOTAL;
+  document.getElementById('pFill').style.width=((DRAG_COUNT+i+1)/TOTAL*100)+'%';
+  document.getElementById('cOk').textContent='&#10003; '+(dragTotalOk+mcOk);
+  document.getElementById('cErr').textContent='&#10007; '+(dragTotalErr+mcErr);
+  window.scrollTo(0,0);
+}
+function pickMC(j){
+  var i=mcCur;if(mcAns[i]!==undefined)return;
+  mcAns[i]=j;
+  if(j===MC[i].a){mcOk++;mcScores[i]=1;}else{mcErr++;mcScores[i]=0;}
+  updateProgress();renderMC();
+}
+function mcNext(){if(mcCur<MC.length-1){mcCur++;renderMC();}}
+function mcBack(){if(mcCur>0){mcCur--;renderMC();}}
+
+function getTotals(){var ok=0,err=0,answered=0;SECS.forEach(function(sec){sec.qs.forEach(function(q){if(DA[q.n]===undefined)return;answered++;if(nrm(DA[q.n])===nrm(q.a))ok++;else err++;});});for(var i=0;i<MC.length;i++){if(mcAns[i]===undefined)continue;answered++;if(mcAns[i]===MC[i].a)ok++;else err++;}return {ok:ok,err:err,answered:answered,blank:TOTAL-answered,pct:ok*2};}
+function updateProgress(){var p=document.getElementById('finishProgress');if(p)p.textContent=getTotals().answered+' / '+TOTAL+' soru cevaplandı';}
+function confirmFinish(){var t=getTotals();var msg=TOTAL+' sorudan '+t.answered+' tanesini cevapladınız.';if(t.blank)msg+='\n\n'+t.blank+' soru cevapsız kalacak (0 puan).';msg+='\n\nÖdevi bitirmek istediğinize emin misiniz?';document.getElementById('cmsg').textContent=msg;document.getElementById('overlay').classList.add('show');}
+function closeOv(){document.getElementById('overlay').classList.remove('show');}
+function doFinish(){closeOv();showResult();}
+function showResult(){
+  showScreen('sResult');
+  var t=getTotals();
+  document.getElementById('rScore').textContent=t.pct;
+  document.getElementById('rOk').textContent='✓ '+t.ok+' doğru';
+  document.getElementById('rErr').textContent='✗ '+t.err+' yanlış';
+  document.getElementById('rNote').textContent=TOTAL+' sorudan '+t.ok+' doğru · '+t.blank+' boş · Her doğru 2 puan';
+  var L=['A','B','C','D'],html='';
+  SECS.forEach(function(sec){
+    sec.qs.forEach(function(q){
+      if(DA[q.n]!==undefined&&nrm(DA[q.n])===nrm(q.a))return;
+      html+='<div class="rvi"><div class="rvq">'+q.n+'. '+esc(q.q)+'</div>';
+      html+='<div class="rvg">Verdi\u011finiz: '+esc(DA[q.n]||'(Cevaps\u0131z)')+'</div>';
+      html+='<div class="rvc">Do\u011fru: '+esc(q.a)+'</div>';
+      html+='<div class="rve">'+esc(q.exp)+'</div></div>';
+    });
+  });
+  for(var i=0;i<MC.length;i++){
+    if(mcAns[i]===MC[i].a)continue;
+    var q=MC[i];var ans=mcAns[i];
+    var qline=(DRAG_COUNT+i+1)+'. '+q.q.split('\n').join(' ');
+    html+='<div class="rvi"><div class="rvq">'+esc(qline)+'</div>';
+    html+='<div class="rvg">Verdi\u011finiz: '+(ans!==undefined?L[ans]+') '+esc(q.o[ans]):'(Cevaps\u0131z)')+'</div>';
+    html+='<div class="rvc">Do\u011fru: '+L[q.a]+') '+esc(q.o[q.a])+'</div>';
+    html+='<div class="rve">'+esc(q.exp)+'</div></div>';
+  }
+  document.getElementById('revList').innerHTML=html||'<div style="padding:.5rem;color:#666">Yanl\u0131\u015f soru bulunamad\u0131.</div>';
+  window.scrollTo(0,0);
+}
+function toggleRev(){var r=document.getElementById('revList');r.style.display=r.style.display==='flex'?'none':'flex';}
+
+var submitted=false,sending=false;
+function submitResult(){
+ if(submitted||sending)return;
+ var name=document.getElementById('rName').value;
+ if(!name){alert('Lütfen isminizi seçin.');return;}
+ var t=getTotals(),pct=t.pct;
+ var payload=JSON.stringify({ogrenci:name,odev:ODEV,grup:'B1.1',puan:pct,dogru:t.ok,yanlis:t.err,tarih:new Date().toLocaleDateString('tr-TR')});
+ sending=true;var btn=document.getElementById('bsub'),msg=document.getElementById('smsg');btn.disabled=true;msg.style.display='block';msg.textContent='Gönderiliyor...';
+ fetch(SURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:payload}).then(function(){submitted=true;document.getElementById('swarn').style.display='none';btn.style.display='none';msg.textContent=name+' · '+ODEV+' · '+pct+'/100. Teslim isteği gönderildi. Sonucun Ödev Takip Merkezi’nde göründüğünü kontrol edin.';}).catch(function(){msg.textContent='Gönderim başarısız. Lütfen tekrar deneyin.';btn.disabled=false;}).finally(function(){sending=false;});
+}
+</script>
+</body>
+</html>
