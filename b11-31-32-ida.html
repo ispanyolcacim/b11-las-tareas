@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B1.1 · 31-32 · Evaluación final de B1.1</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f0eef8;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(100,80,160,.15);max-width:720px;width:100%;padding:2rem}
+h1{color:#6c4eb8;font-size:1.3rem;margin-bottom:1.5rem;text-align:center}
+.screen{display:none}.screen.active{display:block}
+.pill{display:inline-block;background:#e8e0f8;color:#6c4eb8;border-radius:20px;padding:.25rem .9rem;font-size:.78rem;font-weight:700;margin-bottom:.75rem;letter-spacing:.3px}
+.intro-title{font-size:1.1rem;font-weight:700;color:#6c4eb8;margin-bottom:.5rem}
+.intro-sub{color:#888;font-size:.85rem;margin-bottom:.4rem}
+.intro-teacher{color:#9b7de0;font-size:.8rem;margin-bottom:1.5rem;font-style:italic}
+select,button{font-family:inherit;font-size:.95rem}
+select{width:100%;padding:.7rem;border:2px solid #d0c8f0;border-radius:8px;color:#333;background:#fff;margin-bottom:1rem;outline:none}
+select:focus{border-color:#6c4eb8}
+.btn-start{width:100%;padding:.8rem;background:#6c4eb8;color:#fff;border:none;border-radius:10px;font-size:1rem;font-weight:600;cursor:pointer}
+.btn-start:hover{background:#5a3ea0}
+.prog-bar{height:6px;background:#e8e0f8;border-radius:3px;margin-bottom:1rem;overflow:hidden}
+.prog-fill{height:100%;background:#6c4eb8;transition:width .3s;border-radius:3px}
+.q-meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:#888;margin-bottom:1rem}
+.cnt{padding:.2rem .6rem;border-radius:6px;font-weight:600}
+.cnt-ok{background:#e6f9f0;color:#2e9e6b}.cnt-err{background:#fde8e8;color:#d94040}
+.q-type-badge{display:inline-block;padding:.2rem .6rem;border-radius:5px;font-size:.72rem;font-weight:700;letter-spacing:.5px;margin-bottom:.8rem}
+.badge-mc{background:#e8e0f8;color:#6c4eb8}
+.q-text{font-size:.95rem;color:#333;line-height:1.6;margin-bottom:1rem;white-space:pre-wrap}
+.opts{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem}
+.opt-btn{text-align:left;padding:.7rem 1rem;border:2px solid #d0c8f0;border-radius:9px;background:#fff;cursor:pointer;font-size:.9rem;color:#333;transition:all .15s}
+.opt-btn:hover:not(:disabled){background:#f3effb;border-color:#9b7de0}
+.opt-btn.correct{background:#e6f9f0;border-color:#2e9e6b;color:#1a5c3a;font-weight:600}
+.opt-btn.wrong{background:#fde8e8;border-color:#d94040;color:#8b1a1a}
+.opt-btn:disabled{cursor:default}
+.exp-box{display:none;background:#f8f5ff;border-left:4px solid #6c4eb8;border-radius:0 8px 8px 0;padding:.85rem 1rem;font-size:.83rem;color:#444;line-height:1.6;white-space:pre-wrap;margin-bottom:1rem}
+.exp-box.show{display:block}
+.nav{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+.nav button{padding:.55rem 1.1rem;border-radius:8px;border:none;cursor:pointer;font-size:.88rem;font-weight:600}
+.btn-back{background:#e8e0f8;color:#6c4eb8}.btn-skip{background:#e8e0f8;color:#6c4eb8}
+.btn-next{background:#6c4eb8;color:#fff}.btn-finish{background:#e05c5c;color:#fff}
+.nav button:disabled{opacity:.4;cursor:not-allowed}
+.res-score{text-align:center;font-size:3.5rem;font-weight:800;color:#6c4eb8;margin:1rem 0}
+.res-stats{display:flex;gap:1rem;justify-content:center;margin-bottom:1rem}
+.res-stat{padding:.4rem 1rem;border-radius:8px;font-weight:600;font-size:.9rem}
+.res-note{text-align:center;color:#888;font-size:.82rem;margin-bottom:1.5rem}
+.btn-submit{width:100%;padding:1.1rem;background:#2e9e6b;color:#fff;border:none;border-radius:10px;font-size:1.15rem;font-weight:800;cursor:pointer;margin-bottom:.75rem;letter-spacing:.3px}
+.btn-submit:hover{background:#257a55}
+.submit-msg{background:#e6f9f0;border:1px solid #b8f0d8;border-radius:8px;padding:.7rem;font-size:.85rem;color:#1a5c3a;display:none;margin-bottom:.75rem;font-weight:600}
+.submit-warning{background:#fde8e8;border:1px solid #f5c0c0;border-radius:8px;padding:.75rem 1rem;font-size:1rem;color:#d94040;font-weight:800;text-align:center;margin-bottom:.75rem;letter-spacing:.2px}
+.btn-review{width:100%;padding:.7rem;background:#e8e0f8;color:#6c4eb8;border:none;border-radius:10px;font-size:.9rem;font-weight:600;cursor:pointer}
+.review-list{display:none;flex-direction:column;gap:.75rem;margin-top:1rem}
+.rev-item{background:#fafafa;border:1px solid #e0d8f8;border-radius:8px;padding:.75rem;font-size:.82rem}
+.rev-q{font-weight:600;color:#333;margin-bottom:.3rem}
+.rev-chosen{color:#d94040;margin-bottom:.2rem}.rev-correct{color:#2e9e6b;margin-bottom:.3rem;font-weight:600}
+.rev-exp{color:#555;line-height:1.5;white-space:pre-wrap}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center;z-index:999;padding:1rem}
+.confirm-box{background:#fff;border-radius:14px;padding:1.5rem;max-width:400px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,.25)}
+.confirm-msg{font-size:.9rem;color:#333;white-space:pre-wrap;margin-bottom:1.25rem;line-height:1.6}
+.confirm-btns{display:flex;gap:.75rem}
+.confirm-btns button{flex:1;padding:.7rem;border-radius:8px;border:none;font-size:.9rem;font-weight:700;cursor:pointer}
+.btn-cancel{background:#e8e0f8;color:#6c4eb8}.btn-ok{background:#e05c5c;color:#fff}
+.res-title{text-align:center;color:#6c4eb8;font-size:1.05rem;font-weight:700;margin-bottom:.5rem}
+.fill-label{display:block;font-size:.85rem;margin:12px 0;color:#425477}.fill-input{width:100%;padding:14px;border:2px solid #b9c6ef;border-radius:10px;font:inherit;color:#24345b;margin:0 0 10px}.fill-input:focus{outline:2px solid #4969d0;outline-offset:2px}.fill-ok{background:#e6f9f0!important;border-color:#2e9e6b!important}.fill-wrong{background:#fde8e8!important;border-color:#d94040!important}.accent-row{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.accent-row button{padding:7px 12px;border:1px solid #cbd8f7;border-radius:8px;background:white;color:#3554a0;cursor:pointer}.fill-check{margin-bottom:12px}.rev-q{white-space:pre-wrap}.q-text{white-space:pre-wrap}.btn-submit:disabled{opacity:.65}</style>
+<script src="student-roster.js" defer></script>
+<link rel="stylesheet" href="b11-theme.css?v=20261103-vivid">
+
+<link rel="stylesheet" href="weekly-reminders.css?v=20261112">
+<script src="weekly-reminders.js?v=20261112" defer></script>
+</head>
+<body>
+<div class="card">
+<aside class="weekly-reminder" role="note" aria-labelledby="weekly-reminder-title" data-week="8" data-cover="introScreen">
+  <h2 class="weekly-reminder__title" id="weekly-reminder-title">📚 8. hafta hatırlatması</h2>
+  <p class="weekly-reminder__text">Bu ödevlerle birlikte sekizinci haftayı tamamladık! 🌟 <strong class="weekly-reminder__action">Şimdiye kadar eksik kalan çalışmalarınızı tamamlamanızı rica ediyorum.</strong> Derste birlikte çözerken kolay gelen bir soru, tek başınıza çalışırken sizi düşündürebilir. Bireysel çalışma tam da bu yüzden önemli: Neleri rahatça yapabildiğinizi, nerelerde desteğe ihtiyaç duyduğunuzu gösterir. Takıldığınız yerleri not alın; birlikte üzerinden geçelim. 📝</p>
+</aside>
+
+  <div style="text-align:center">
+    <div class="pill">8. HAFTA ÖDEVİ | B1.1 (31-32. DERS)</div>
+  </div>
+  <h1>&#127466;&#127480; B1.1 &ndash; H8 31-32. Ders &ndash; Evaluación final de B1.1</h1>
+
+  <div id="introScreen" class="screen active">
+    <div class="intro-title">&#128218; Adinizi secin</div>
+    <div class="intro-sub">50 soru · Çoktan seçmeli · 100 puan</div>
+    <div class="intro-sub">Dönem konularını kendi başına değerlendir. Sonuç ekranındaki konu bazlı başarı ve tekrar bağlantılarından yararlan. Her soru 2 puan.</div>
+    <div class="intro-teacher">@ispanyolcacim &bull; Profe Hazel</div>
+    <select id="introName">
+      <option value="">-- Adinizi Secin --</option>
+      <option>Ceylin &Ouml;z</option>
+      <option>Deneme &Ouml;&#287;rencisi</option>
+      <option>Esra &Ouml;z&ccedil;e&#351;meci</option>
+      <option>Gencay Agocuk</option>
+      <option>Kayhan A&ccedil;an</option>
+      <option>K&uuml;bra Bulut</option>
+      <option>Nihan Karagedik</option>
+      <option>Nur O. Demirci</option>
+      <option>Pelinsu Damgac&#305;</option>
+      <option>Simge G&uuml;ler</option>
+      <option>Ufuk Ayd&#305;n</option>
+      <option>Umre G&uuml;l</option>
+    </select>
+    <button class="btn-start" onclick="startQuiz()">&#9654; Quize Ba&#351;la</button>
+  </div>
+
+  <div id="quizScreen" class="screen">
+  <header class="theme-lesson"><span aria-hidden="true">📘</span><div><h2>Evaluación final de B1.1</h2><p>B1.1 · 31–32. Ders</p></div></header>
+    <div class="theme-status">
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    <div class="q-meta">
+      <span id="qMeta">Soru 1 / 50</span>
+      <span>
+        <span class="cnt cnt-ok" id="cntOk">&#10003; 0</span>&nbsp;
+        <span class="cnt cnt-err" id="cntErr">&#10007; 0</span>
+      </span>
+    </div><button class="btn-finish theme-finish" onclick="confirmFinish()">🏁 Bitir</button></div>
+    <div id="qCard"></div>
+    <div class="nav">
+      <button class="btn-back" id="btnBack" onclick="goBack()" disabled>&#8592; Geri</button>
+      <button class="btn-skip" id="btnSkip" onclick="skipQ()">Atla &#8594;</button>
+      <button class="btn-next" id="btnNext" onclick="goNext()" disabled>&#8594; &#304;leri</button>
+    </div>
+  </div>
+
+  <div id="resultScreen" class="screen">
+    <input type="hidden" id="resName" value="">
+    <div class="res-title">B1.1 &ndash; H8 31-32. Ders &ndash; Evaluación final de B1.1</div>
+    <div class="res-score"><span id="resScore">0</span>/100</div>
+    <div class="res-stats">
+      <span class="res-stat" style="background:#e6f9f0;color:#2e9e6b" id="resOk"></span>
+      <span class="res-stat" style="background:#fde8e8;color:#d94040" id="resErr"></span>
+    </div>
+    <div class="res-note" id="resNote"></div>
+    <div class="submit-warning" id="submitWarning">&#214;DEV&#304;N&#304;Z TESLIM EDILMEDI</div>
+    <div class="submit-msg" id="submitMsg"></div>
+    <button class="btn-submit" id="btnSubmit" onclick="submitResult()">&#214;DEV&#304;N&#304;Z&#304; TESLIM ET</button>
+    <button class="btn-review" onclick="toggleReview()">&#128269; Yanl&#305;&#351;lar&#305; G&ouml;r</button>
+    <div class="review-list" id="reviewList"></div>
+    <div style="margin-top:1.5rem;text-align:center">
+      <div class="intro-title" style="margin-bottom:.5rem">Sonuc Ekrani</div>
+      <div class="intro-sub">Ogrenci se&#231;in</div>
+      <select id="resName2" onchange="syncResName()">
+        <option value="">-- Adinizi Secin --</option>
+        <option>Ceylin &Ouml;z</option>
+        <option>Deneme &Ouml;&#287;rencisi</option>
+        <option>Esra &Ouml;z&ccedil;e&#351;meci</option>
+        <option>Gencay Agocuk</option>
+        <option>Kayhan A&ccedil;an</option>
+        <option>K&uuml;bra Bulut</option>
+        <option>Nihan Karagedik</option>
+        <option>Nur O. Demirci</option>
+        <option>Pelinsu Damgac&#305;</option>
+        <option>Simge G&uuml;ler</option>
+        <option>Ufuk Ayd&#305;n</option>
+        <option>Umre G&uuml;l</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="confirm-msg" id="confirmMsg"></div>
+    <div class="confirm-btns">
+      <button class="btn-cancel" onclick="closeConfirm()">&#10060; Iptal</button>
+      <button class="btn-ok" onclick="doFinish()">&#10004; Evet, Bitir</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var SCRIPT_URL='https://script.google.com/macros/s/AKfycbwbAQtk4nhM73aqYCKwg0z5s5qxPaCAWeLncNVHtSQ2jHbuo7SomG4PJpOBN8C0sXzTQw/exec';
+var ODEV_ADI='H8 – 31-32.Ders';
+var Q=[{"q":"No ___ tan deprisa. (tú, hablar)","kind":"mc","o":["hables","hablas","habla"],"a":0,"correct":"hables","exp":"Olumsuz tú emri.","group":"Imperativo y pronombres","passage":""},{"q":"No ___ la ventana. (vosotros, abrir)","kind":"mc","o":["abrís","abráis","abrid"],"a":1,"correct":"abráis","exp":"Olumsuz vosotros emri.","group":"Imperativo y pronombres","passage":""},{"q":"___ las instrucciones, por favor. (usted, leer)","kind":"mc","o":["Lee","Lees","Lea"],"a":2,"correct":"Lea","exp":"Usted emri.","group":"Imperativo y pronombres","passage":""},{"q":"___ más despacio. (tú, conducir)","kind":"mc","o":["Conduzcas","Conduce","Conduces"],"a":1,"correct":"Conduce","exp":"Olumlu tú emri.","group":"Imperativo y pronombres","passage":""},{"q":"Dame las llaves. → ___","kind":"mc","o":["Dámelos","Me las da","Dámelas"],"a":2,"correct":"Dámelas","exp":"Olumlu emir + zamirler.","group":"Imperativo y pronombres","passage":""},{"q":"Entrega el paquete a Luis. → ___","kind":"mc","o":["Entrégaselo","Entrégasela","Le lo entrega"],"a":0,"correct":"Entrégaselo","exp":"le → se, el paquete → lo.","group":"Imperativo y pronombres","passage":""},{"q":"No me digas la respuesta. → No ___.","kind":"mc","o":["dímela","me lo digas","me la digas"],"a":2,"correct":"me la digas","exp":"Olumsuz emir ve dişil nesne.","group":"Imperativo y pronombres","passage":""},{"q":"___ el abrigo. (tú, ponerse)","kind":"mc","o":["Ponte","Te pon","Pones"],"a":0,"correct":"Ponte","exp":"Dönüşlü olumlu emir.","group":"Imperativo y pronombres","passage":""},{"q":"No ___ aquí. (ustedes, aparcar)","kind":"mc","o":["aparcan","aparquen","aparcar"],"a":1,"correct":"aparquen","exp":"Olumsuz ustedes emri.","group":"Imperativo y pronombres","passage":""},{"q":"Explica el problema a tus padres. → ___","kind":"mc","o":["Explícaselo","Explícaleslo","Se lo explicas"],"a":0,"correct":"Explícaselo","exp":"Olumlu emir + se lo.","group":"Imperativo y pronombres","passage":""},{"q":"El próximo año ___ un curso de fotografía. (yo, hacer)","kind":"mc","o":["hacía","haré","haga"],"a":1,"correct":"haré","exp":"Hacer düzensiz kök.","group":"Futuro simple","passage":""},{"q":"Mañana no ___ tiempo para cocinar. (nosotros, tener)","kind":"mc","o":["teníamos","tengamos","tendremos"],"a":2,"correct":"tendremos","exp":"Tener gelecek kökü.","group":"Futuro simple","passage":""},{"q":"Según el pronóstico, el domingo ___. (llover)","kind":"mc","o":["llueva","lloverá","llovía"],"a":1,"correct":"lloverá","exp":"Gelecek tahmini.","group":"Futuro simple","passage":""},{"q":"¿A qué hora ___ vosotros mañana? (venir)","kind":"mc","o":["veníais","vengáis","vendréis"],"a":2,"correct":"vendréis","exp":"Venir düzensiz gelecek.","group":"Futuro simple","passage":""},{"q":"El museo ___ sus puertas el lunes que viene. (abrir)","kind":"mc","o":["abrirá","abra","abrió"],"a":0,"correct":"abrirá","exp":"Gelecekteki olay.","group":"Futuro simple","passage":""},{"q":"Si estudias con regularidad, ___ mejores resultados. (obtener)","kind":"mc","o":["obtuviste","obtengas","obtendrás"],"a":2,"correct":"obtendrás","exp":"Si + presente, futuro.","group":"Futuro simple","passage":""},{"q":"Dentro de un mes ___ en el nuevo piso. (ellos, vivir)","kind":"mc","o":["vivirán","vivían","vivan"],"a":0,"correct":"vivirán","exp":"Gelecek planı.","group":"Futuro simple","passage":""},{"q":"No te preocupes, te ___ la verdad mañana. (yo, decir)","kind":"mc","o":["dije","diré","diga"],"a":1,"correct":"diré","exp":"Decir gelecek kökü.","group":"Futuro simple","passage":""},{"q":"En el futuro ___ nuevas profesiones. (haber)","kind":"mc","o":["habrá","hayan","habrán"],"a":0,"correct":"habrá","exp":"Kişisiz haber tekil.","group":"Futuro simple","passage":""},{"q":"El próximo verano ___ conocer otra ciudad. (nosotros, poder)","kind":"mc","o":["podíamos","podremos","podamos"],"a":1,"correct":"podremos","exp":"Poder gelecek kökü.","group":"Futuro simple","passage":""},{"q":"Yo, en tu lugar, ___ con ella. (hablar)","kind":"mc","o":["hablé","hable","hablaría"],"a":2,"correct":"hablaría","exp":"Tavsiye.","group":"Condicional simple","passage":""},{"q":"¿___ abrir la puerta, por favor? (usted, poder)","kind":"mc","o":["Pudo","Podría","Pueda"],"a":1,"correct":"Podría","exp":"Nazik rica.","group":"Condicional simple","passage":""},{"q":"Me ___ visitar Argentina algún día. (gustar)","kind":"mc","o":["gusté","guste","gustaría"],"a":2,"correct":"gustaría","exp":"İstek.","group":"Condicional simple","passage":""},{"q":"Con más tiempo, nosotros ___ más libros. (leer)","kind":"mc","o":["leeríamos","leemos ayer","leamos"],"a":0,"correct":"leeríamos","exp":"Varsayımsal sonuç.","group":"Condicional simple","passage":""},{"q":"¿Qué ___ tú en mi situación? (hacer)","kind":"mc","o":["hacías","hagas","harías"],"a":2,"correct":"harías","exp":"Varsayımsal eylem.","group":"Condicional simple","passage":""},{"q":"Sin coche, ellos ___ en tren. (viajar)","kind":"mc","o":["viajarían","viajaron","viajen"],"a":0,"correct":"viajarían","exp":"Varsayımsal tercih.","group":"Condicional simple","passage":""},{"q":"¿___ decirme dónde está la estación? (tú, querer)","kind":"mc","o":["Quisiste","Querrías","Quieras"],"a":1,"correct":"Querrías","exp":"Nazik soru.","group":"Condicional simple","passage":""},{"q":"Con un presupuesto mayor, la ciudad ___ más parques. (tener)","kind":"mc","o":["tendría","tuvo","tenga"],"a":0,"correct":"tendría","exp":"Varsayımsal sonuç.","group":"Condicional simple","passage":""},{"q":"Creo que ___ mejor esperar un poco. (ser)","kind":"mc","o":["sea","sería","fue"],"a":1,"correct":"sería","exp":"Öneri.","group":"Condicional simple","passage":""},{"q":"En esas condiciones, yo no ___ ese empleo. (aceptar)","kind":"mc","o":["acepté","acepte","aceptaría"],"a":2,"correct":"aceptaría","exp":"Varsayımsal karar.","group":"Condicional simple","passage":""},{"q":"Ayer dijo: «Vivo en Sevilla». → Dijo que ___ en Sevilla.","kind":"mc","o":["vivo","vivía","viviré"],"a":1,"correct":"vivía","exp":"Presente → imperfecto.","group":"Estilo indirecto","passage":""},{"q":"Dijo: «He terminado». → Dijo que ___.","kind":"mc","o":["he terminado","terminaré","había terminado"],"a":2,"correct":"había terminado","exp":"Perfecto → pluscuamperfecto.","group":"Estilo indirecto","passage":""},{"q":"El lunes dijo: «Mañana trabajaré». → Dijo que trabajaría ___.","kind":"mc","o":["al día siguiente","ayer","el día anterior"],"a":0,"correct":"al día siguiente","exp":"Zaman ifadesi dönüşümü.","group":"Estilo indirecto","passage":""},{"q":"Dijo: «No puedo venir». → Dijo que no ___ venir.","kind":"mc","o":["puedo","podrá","podía"],"a":2,"correct":"podía","exp":"Presente → imperfecto.","group":"Estilo indirecto","passage":""},{"q":"Me preguntó: «¿Dónde vives?». → Me preguntó dónde ___. (yo)","kind":"mc","o":["vivía","vives","vivirás"],"a":0,"correct":"vivía","exp":"Dolaylı soru.","group":"Estilo indirecto","passage":""},{"q":"Dijo: «Mis padres están aquí». → Desde otro lugar: dijo que ___ padres estaban allí.","kind":"mc","o":["mis","sus","tus"],"a":1,"correct":"sus","exp":"İyelik değişimi.","group":"Estilo indirecto","passage":""},{"q":"Hoy dice: «Tengo hambre». → Dice que ___ hambre.","kind":"mc","o":["tiene","tenía ayer","tendrá mañana"],"a":0,"correct":"tiene","exp":"Şimdiki aktarım.","group":"Estilo indirecto","passage":""},{"q":"Dijo: «Ayer fui al cine». → Dijo que había ido al cine ___.","kind":"mc","o":["mañana","el día anterior","al día siguiente"],"a":1,"correct":"el día anterior","exp":"Ayer → el día anterior.","group":"Estilo indirecto","passage":""},{"q":"Me preguntó: «¿Has visto a Luis?». → Me preguntó ___ había visto a Luis.","kind":"mc","o":["que","cuando","si"],"a":2,"correct":"si","exp":"Evet-hayır dolaylı sorusu.","group":"Estilo indirecto","passage":""},{"q":"Dijo: «Te llamaré». → Me dijo que me ___.","kind":"mc","o":["llamo","llamaría","llamaré"],"a":1,"correct":"llamaría","exp":"Futuro → condicional.","group":"Estilo indirecto","passage":""},{"q":"Es necesario que todos ___ las normas. (respetar)","kind":"mc","o":["respetan","respetar","respeten"],"a":2,"correct":"respeten","exp":"Gereklilik.","group":"Subjuntivo, infinitivo y conectores","passage":""},{"q":"Espero ___ pronto. (yo, volver)","kind":"mc","o":["volver","vuelva","vuelvo"],"a":0,"correct":"volver","exp":"Aynı özne.","group":"Subjuntivo, infinitivo y conectores","passage":""},{"q":"Quiero que tú ___ conmigo. (venir)","kind":"mc","o":["vienes","venir","vengas"],"a":2,"correct":"vengas","exp":"İstek + farklı özne.","group":"Subjuntivo, infinitivo y conectores","passage":""},{"q":"Dudo que el plan ___. (funcionar)","kind":"mc","o":["funcione","funciona","funcionar"],"a":0,"correct":"funcione","exp":"Şüphe.","group":"Subjuntivo, infinitivo y conectores","passage":""},{"q":"Ojalá ___ buen tiempo. (hacer)","kind":"mc","o":["hace","haga","hacer"],"a":1,"correct":"haga","exp":"Dilek.","group":"Subjuntivo, infinitivo y conectores","passage":""},{"q":"Cuando ___ mañana, te llamaré. (yo, llegar)","kind":"mc","o":["llegue","llego","llegaba"],"a":0,"correct":"llegue","exp":"Gelecekteki zaman yan cümlesi.","group":"Subjuntivo, infinitivo y conectores","passage":""},{"q":"Prefiero ___ en casa. (yo, quedarse)","kind":"mc","o":["me quede","quedarme","me quedo"],"a":1,"correct":"quedarme","exp":"Aynı özne ve dönüşlü mastar.","group":"Subjuntivo, infinitivo y conectores","passage":""},{"q":"Me alegra que ___ bien. (tú, estar)","kind":"mc","o":["estás","estar","estés"],"a":2,"correct":"estés","exp":"Duygu.","group":"Subjuntivo, infinitivo y conectores","passage":""},{"q":"No había autobuses; ___, fuimos a pie.","kind":"mc","o":["sin embargo","por eso","aunque"],"a":1,"correct":"por eso","exp":"Sonuç.","group":"Subjuntivo, infinitivo y conectores","passage":""},{"q":"La propuesta es interesante; ___, resulta demasiado cara.","kind":"mc","o":["por eso","por ejemplo","sin embargo"],"a":2,"correct":"sin embargo","exp":"Zıtlık.","group":"Subjuntivo, infinitivo y conectores","passage":""}];
+
+var state={cur:0,answered:[],scores:[],okCount:0,errCount:0,drafts:[]};
+function by(id){return document.getElementById(id)}
+function startQuiz(){var name=by('introName').value;if(!name){alert('Lütfen adınızı seçin.');return;}by('resName').value=name;by('resName2').value=name;by('introScreen').style.display='none';by('quizScreen').style.display='block';renderQ();}
+function syncResName(){by('resName').value=by('resName2').value;}
+function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function normalize(s){return String(s??'').normalize('NFC').trim().toLocaleLowerCase('es').replace(/\s+/g,' ').replace(/[.!?¡¿]+$/g,'').trim();}
+function renderQ(){var i=state.cur,q=Q[i],done=state.answered[i]!==undefined,html='';
+html+='<span class="q-type-badge badge-mc">'+esc(q.group)+'</span>';
+if(q.passage)html+='<div style="white-space:pre-wrap;background:#eef3ff;padding:14px;border-radius:10px;line-height:1.65;margin:10px 0">'+esc(q.passage)+'</div>';html+='<div class="q-text">'+esc(q.q)+'</div>';
+if(q.kind==='mc'){html+='<div class="opts">';var L=['A','B','C','D'];for(var j=0;j<q.o.length;j++){var cls='opt-btn';if(done){if(j===q.a)cls+=' correct';else if(j===state.answered[i])cls+=' wrong';}html+='<button class="'+cls+'" '+(done?'disabled':'')+' onclick="checkAns('+j+')"><strong>'+L[j]+')</strong> '+esc(q.o[j])+'</button>';}html+='</div>';}
+else {html+='<label for="fillInput" class="fill-label">Yalnızca boşluğa gelecek fiil biçimini yaz. Aksanlara dikkat et.</label><input id="fillInput" class="fill-input '+(done?(state.scores[i]?'fill-ok':'fill-wrong'):'')+'" autocomplete="off" autocapitalize="off" spellcheck="false" value="'+esc(done?state.answered[i]:state.drafts[i]||'')+'" '+(done?'disabled':'')+'>';if(!done)html+='<div class="accent-row" aria-label="İspanyolca karakterler">'+['á','é','í','ó','ú','ü','ñ'].map(ch=>'<button type="button" onclick="addAccent(this.textContent)">'+ch+'</button>').join('')+'</div><button type="button" class="btn-start fill-check" onclick="checkFill()">Cevabımı kontrol et</button>';}
+if(done){html+='<div class="exp-box show"><strong>'+(state.scores[i]?'✓ Doğru!':'✗ Doğru cevap: '+esc(q.correct))+'</strong><br>'+esc(q.exp)+'</div>';}
+by('qCard').innerHTML=html;var fi=by('fillInput');if(fi&&!done){fi.addEventListener('input',()=>state.drafts[i]=fi.value);fi.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();checkFill();}});}
+by('btnBack').disabled=i===0;by('btnNext').disabled=i===Q.length-1;by('btnSkip').disabled=i===Q.length-1;by('qMeta').textContent='Soru '+(i+1)+' / '+Q.length;by('progFill').style.width=((i+1)/Q.length*100)+'%';by('cntOk').textContent='✓ '+state.okCount;by('cntErr').textContent='✗ '+state.errCount;}
+function addAccent(ch){var fi=by('fillInput');if(!fi||fi.disabled)return;var a=fi.selectionStart,b=fi.selectionEnd;fi.setRangeText(ch,a,b,'end');state.drafts[state.cur]=fi.value;fi.focus();}
+function grade(value,ok){var i=state.cur;if(state.answered[i]!==undefined)return;state.answered[i]=value;state.scores[i]=ok?1:0;if(ok)state.okCount++;else state.errCount++;renderQ();}
+function checkAns(j){var q=Q[state.cur];if(q.kind!=='mc')return;grade(j,j===q.a);}
+function checkFill(){var q=Q[state.cur],fi=by('fillInput');if(q.kind!=='fill'||!fi||!normalize(fi.value)){if(fi)fi.focus();return;}grade(fi.value,normalize(fi.value)===normalize(q.correct));}
+function goNext(){if(state.cur<Q.length-1){state.cur++;renderQ();}}function goBack(){if(state.cur>0){state.cur--;renderQ();}}function skipQ(){goNext();}
+function confirmFinish(){var answered=state.answered.filter(v=>v!==undefined).length,unanswered=Q.length-answered;by('confirmMsg').textContent='Toplam '+Q.length+' sorudan '+answered+' tanesini cevapladınız.'+(unanswered?'\n\n'+unanswered+' soru cevapsız kalacak (0 puan).':'')+'\n\nTesti bitirmek istediğinize emin misiniz?';by('confirmOverlay').style.display='flex';}
+function closeConfirm(){by('confirmOverlay').style.display='none';}function doFinish(){closeConfirm();showResult();}
+function showResult(){by('quizScreen').style.display='none';by('resultScreen').style.display='block';var blank=Q.length-state.okCount-state.errCount;by('resScore').textContent=state.okCount*2;by('resOk').textContent='✓ '+state.okCount+' doğru';by('resErr').textContent='✗ '+state.errCount+' yanlış';var mc=0,fill=0;for(var i=0;i<Q.length;i++){if(state.scores[i]){if(Q[i].kind==='mc')mc++;else fill++;}}
+var groups={};Q.forEach((q,i)=>{var g=groups[q.group]||(groups[q.group]={total:0,ok:0});g.total++;if(state.scores[i])g.ok++});var links={"Imperativo y pronombres":"05-06-ders-ici-ispanyolcacim-b11.html","Futuro simple":"09-10-ders-ici-ispanyolcacim-b11.html","Condicional simple":"13-14-ders-ici-ispanyolcacim-b11.html","Estilo indirecto":"15-16-ders-ici-ispanyolcacim-b11.html","Presente de subjuntivo":"19-20-ders-ici-ispanyolcacim-b11.html","Infinitivo / subjuntivo":"25-26-ders-ici-ispanyolcacim-b11.html","Conectores":"11-12-ders-ici-ispanyolcacim-b11.html","Subjuntivo, infinitivo y conectores":"25-26-ders-ici-ispanyolcacim-b11.html","Comprensión de lectura":"29-30-ders-ici-ispanyolcacim-b11.html#s1","Comprensión auditiva":"29-30-ders-ici-ispanyolcacim-b11.html#s2"};by('resNote').innerHTML='<p>Boş: '+blank+'</p>'+Object.entries(groups).map(([name,g])=>'<div style="text-align:left;padding:8px;border-bottom:1px solid #dbe5ff"><b>'+esc(name)+'</b> · '+g.ok+'/'+g.total+' ('+Math.round(g.ok/g.total*100)+'%)'+(g.ok/g.total<.8&&links[name]?' · <a href="'+links[name]+'" target="_blank" rel="noopener">Tekrar et ↗</a>':'')+'</div>').join('');by('submitWarning').style.display='block';by('btnSubmit').style.display='block';var html='';for(var i=0;i<Q.length;i++){if(state.scores[i])continue;var q=Q[i],v=state.answered[i];html+='<div class="rev-item"><div class="rev-q">'+(i+1)+'. '+esc(q.q)+'</div><div class="rev-chosen">Cevabınız: '+esc(v===undefined?'Boş':q.kind==='mc'?q.o[v]:v)+'</div><div class="rev-correct">Doğru cevap: '+esc(q.correct)+'</div><div class="rev-exp">'+esc(q.exp)+'</div></div>';}by('reviewList').innerHTML=html||'<div style="padding:.5rem">Bütün sorular doğru!</div>';}
+function toggleReview(){var rv=by('reviewList');rv.style.display=rv.style.display==='flex'?'none':'flex';}
+var submitted=false,sending=false;
+function submitResult(){if(submitted||sending)return;var name=by('resName').value;if(!name){alert('Lütfen isminizi seçin.');return;}var pct=state.okCount*2,blank=Q.length-state.okCount-state.errCount;var payload=JSON.stringify({ogrenci:name,odev:ODEV_ADI,grup:'B1.1',puan:pct,dogru:state.okCount,yanlis:state.errCount,tarih:new Date().toLocaleDateString('tr-TR')});sending=true;by('btnSubmit').disabled=true;by('submitMsg').style.display='block';by('submitMsg').textContent='Gönderiliyor...';fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:payload}).then(function(){submitted=true;by('submitWarning').style.display='none';by('btnSubmit').style.display='none';by('submitMsg').textContent=name+' · '+ODEV_ADI+' · '+pct+'/100. Teslim isteği gönderildi. Sonucun Ödev Takip Merkezi’nde göründüğünü kontrol edin.';}).catch(function(){by('submitMsg').textContent='Gönderim başarısız. Lütfen tekrar deneyin.';by('btnSubmit').disabled=false;}).finally(function(){sending=false;});}
+</script>
+</body>
+</html>
